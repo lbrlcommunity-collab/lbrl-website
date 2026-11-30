@@ -1,81 +1,49 @@
 import { notFound } from 'next/navigation'
 import { tattooServices, getTattooService } from '../../../lib/tattooServices'
-
-const baseUrl = 'https://www.lbrltattoos.com'
-const cyan = '#7dd4c4', muted = '#a8b0ab', bg = '#1a1f1c'
-const border = '1px solid rgba(255,255,255,0.12)'
+import { studio } from '../../../lib/studioPolicies'
+import { SiteHeader, SiteFooter } from '../../SiteChrome'
 
 export const dynamicParams = false
-export function generateStaticParams() {
-  return tattooServices.map(({ slug }) => ({ slug }))
-}
-export function generateMetadata({ params }) {
-  const service = getTattooService(params.slug)
-  if (!service) return { title: 'Tattoo Styles | LBRL Studio', robots: { index: false } }
-  const url = baseUrl + '/tattoos/' + service.slug
-  return {
-    title: service.title,
-    description: service.description,
-    alternates: { canonical: url },
-    openGraph: { title: service.title, description: service.description, url, type: 'website', siteName: 'LBRL Tattoo Studio' },
-  }
+export function generateStaticParams() { return tattooServices.map(({slug}) => ({slug})) }
+export function generateMetadata({params}) {
+  const s = getTattooService(params.slug)
+  if (!s) return {title:'Tattoo Styles | LBRL',robots:{index:false}}
+  const url = studio.url+'/tattoos/'+s.slug
+  return {title:s.title,description:s.description,alternates:{canonical:url},openGraph:{title:s.title,description:s.description,url,siteName:studio.name,type:'website'}}
 }
 
-export default function TattooServicePage({ params }) {
-  const service = getTattooService(params.slug)
-  if (!service) notFound()
+export default function TattooServicePage({params}) {
+  const s = getTattooService(params.slug)
+  if (!s) notFound()
+  const [path,alt] = s.images[0]
   return (
-    <main style={{ background: bg, color: '#fff', minHeight: '100vh', padding: '28px 20px 80px', fontFamily: 'Arial, Helvetica, sans-serif' }}>
-      <div style={{ maxWidth: 1080, margin: '0 auto' }}>
-        <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap', borderBottom: border, paddingBottom: 24 }}>
-          <a href="/" style={{ color: '#fff', fontSize: 24, letterSpacing: 5, textDecoration: 'none', fontWeight: 300 }}>LBRL</a>
-          <a href="https://ta2.do/Dani_lbrl" target="_blank" rel="noopener noreferrer" style={{ color: bg, background: cyan, padding: '12px 20px', borderRadius: 8, fontWeight: 600, fontSize: 13, textDecoration: 'none' }}>Book Consultation</a>
-        </header>
-        <nav aria-label="Breadcrumb" style={{ color: muted, paddingTop: 28, fontSize: 13 }}>
-          <a href="/" style={{ color: cyan }}>Home</a><span aria-hidden="true"> / </span>{service.short}
-        </nav>
-        <article>
-          <p style={{ color: cyan, letterSpacing: 2, textTransform: 'uppercase', fontSize: 12, marginTop: 46 }}>Custom Tattoo Studio · Vancouver, Washington</p>
-          <h1 style={{ fontSize: 'clamp(32px, 6vw, 60px)', lineHeight: 1.12, fontWeight: 300, margin: '18px 0 24px' }}>{service.short} in Vancouver, WA</h1>
-          <p style={{ color: muted, fontSize: 18, lineHeight: 1.8, maxWidth: 810 }}>{service.lead}</p>
-          <section style={{ marginTop: 42, maxWidth: 830 }}>
-            <h2 style={{ fontSize: 28, fontWeight: 300 }}>How I Approach This Work</h2>
-            <p style={{ color: muted, lineHeight: 1.85, marginTop: 14 }}>{service.approach}</p>
-            <h2 style={{ fontSize: 28, fontWeight: 300, marginTop: 40 }}>Planning the Composition</h2>
-            {service.details.map(([heading, description]) => (
-              <div key={heading} style={{ borderBottom: border, padding: '18px 0' }}>
-                <h3 style={{ fontSize: 17, fontWeight: 500 }}>{heading}</h3>
-                <p style={{ color: muted, lineHeight: 1.75, marginTop: 8 }}>{description}</p>
-              </div>
-            ))}
-          </section>
-          <h2 style={{ fontWeight: 300, fontSize: 28, margin: '56px 0 25px' }}>Tattoo Portfolio</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: 18 }}>
-            {service.images.map(([path, alt]) => (
-              <figure key={path} style={{ margin: 0, borderRadius: 12, overflow: 'hidden', border, background: '#232a26' }}>
-                <img src={'/portfolio/' + path} alt={alt + ' by Daniel Liberal in Vancouver, WA'} loading="lazy" decoding="async" width="480" height="600" style={{ display: 'block', width: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }} />
-                <figcaption style={{ color: muted, padding: 14, fontSize: 13, lineHeight: 1.6 }}>{alt}</figcaption>
-              </figure>
-            ))}
+    <>
+      <SiteHeader />
+      <main id="main-content" className="shell subpage">
+        <nav className="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>{s.short}</span></nav>
+        <div className="service-hero">
+          <div className="page-heading">
+            <p className="eyebrow">LBRL / Vancouver, WA</p>
+            <h1>{s.short} in Vancouver, WA</h1><p className="body-copy">{s.lead}</p>
+            <div className="actions"><a className="button primary" href={studio.booking}>Request a free consultation ↗</a></div>
           </div>
-          <section style={{ marginTop: 50, maxWidth: 840 }}>
-            <h2 style={{ fontSize: 27, fontWeight: 300 }}>{service.faq[0]}</h2>
-            <p style={{ color: muted, lineHeight: 1.8, marginTop: 15 }}>{service.faq[1]}</p>
-            <h2 style={{ fontSize: 27, fontWeight: 300, marginTop: 45 }}>Start Your Custom Tattoo</h2>
-            <p style={{ color: muted, lineHeight: 1.8, marginTop: 14 }}>I work by appointment at my private studio in Vancouver, Washington. We can discuss your idea, placement and overall composition before booking a tattoo session.</p>
-            <a href="https://ta2.do/Dani_lbrl" target="_blank" rel="noopener noreferrer" style={{ background: cyan, color: bg, borderRadius: 8, display: 'inline-block', padding: '16px 25px', marginTop: 22, textDecoration: 'none', fontWeight: 600, fontSize: 13 }}>Start Your Consultation</a>
-          </section>
-        </article>
-        <nav aria-label="Other tattoo services" style={{ borderTop: border, marginTop: 65, paddingTop: 30 }}>
-          <h2 style={{ fontSize: 24, fontWeight: 300 }}>Explore More Tattoo Styles</h2>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 22 }}>
-            {tattooServices.filter(s => s.slug !== service.slug).map(s => (
-              <a key={s.slug} href={'/tattoos/' + s.slug} style={{ color: cyan, background: '#232a26', textDecoration: 'none', padding: '12px 15px', borderRadius: 8, fontSize: 13 }}>{s.short}</a>
-            ))}
-          </div>
-        </nav>
-        <footer style={{ color: muted, fontSize: 12, marginTop: 54 }}>LBRL Tattoo Studio · Vancouver, WA · By appointment</footer>
-      </div>
-    </main>
+          <img src={'/portfolio/'+path} alt={alt+' by Daniel Liberal'} width="620" height="496" fetchPriority="high"/>
+        </div>
+        <section className="subsection">
+          <p className="eyebrow">01 / Approach</p><h2>How I approach this work.</h2><p className="body-copy">{s.approach}</p>
+          <div className="detail-grid">{s.details.map(([h,d],i) => <article className="panel" key={h}><p className="eyebrow" style={{marginBottom:12}}>0{i+1}</p><h3>{h}</h3><p className="body-copy">{d}</p></article>)}</div>
+        </section>
+        <section className="subsection">
+          <p className="eyebrow">02 / Selected work</p><h2>Tattoo portfolio.</h2>
+          <div className="service-gallery">{s.images.map(([p,a])=><figure key={p}><img src={'/portfolio/'+p} alt={a+' by Daniel Liberal in Vancouver, WA'} width="480" height="600" loading="lazy" decoding="async"/><figcaption>{a}</figcaption></figure>)}</div>
+        </section>
+        <section className="subsection">
+          <p className="eyebrow">03 / Your project</p><h2>{s.faq[0]}</h2><p className="body-copy">{s.faq[1]}</p>
+          <div className="policy-panel"><div><h3>Start your custom tattoo.</h3><p className="body-copy">We'll discuss your idea, placement and composition in a free consultation.</p></div><a className="button primary" href={studio.booking}>Start a project ↗</a></div>
+        </section>
+        <section className="subsection"><p className="eyebrow">04 / Explore</p><h2>More tattoo styles.</h2><div className="actions">{tattooServices.filter(t=>t.slug!==s.slug).map(t=><a className="button outline" key={t.slug} href={'/tattoos/'+t.slug}>{t.short} ↗</a>)}</div></section>
+      </main>
+      <SiteFooter />
+    </>
   )
 }

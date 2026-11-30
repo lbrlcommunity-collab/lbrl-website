@@ -1,0 +1,67 @@
+'use client'
+
+import { useState } from 'react'
+import { studio } from '../lib/studioPolicies'
+
+const links = [
+  ['Work', '/#portfolio'],
+  ['Philosophy', '/#about'],
+  ['Process', '/#process'],
+  ['Pricing', '/#pricing'],
+  ['FAQ', '/#faqs'],
+]
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false)
+  return (
+    <header className="site-header">
+      <div className="shell header-inner">
+        <a className="brand" href="/" aria-label="LBRL home">
+          <img src="/Tribal Logo.jpg" alt="" width="40" height="40" />
+          <span>LBRL<small>TATTOO STUDIO</small></span>
+        </a>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {links.map(([name, url]) => <a key={url} href={url}>{name}</a>)}
+        </nav>
+        <a className="button primary header-cta" href={studio.booking}>Start a project ↗</a>
+        <button type="button" className="button outline menu-toggle" aria-expanded={open} aria-controls={open ? 'mobile-nav' : undefined} onClick={() => setOpen(v => !v)}>
+          {open ? 'Close ×' : 'Menu +'}
+        </button>
+      </div>
+      {open && (
+        <nav id="mobile-nav" className="shell mobile-nav" aria-label="Mobile navigation">
+          {links.map(([name, url]) => <a key={url} href={url} onClick={() => setOpen(false)}>{name} ↗</a>)}
+          <a className="button primary" href={studio.booking} onClick={() => setOpen(false)}>Request a consultation ↗</a>
+        </nav>
+      )}
+    </header>
+  )
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="footer">
+      <div className="shell footer-grid">
+        <div>
+          <a className="brand" href="/"><img src="/Tribal Logo.jpg" alt="" width="40" height="40" /><span>LBRL<small>TATTOO STUDIO</small></span></a>
+          <p className="body-copy">Original art. Designed for the body.<br />Vancouver, WA · By appointment only</p>
+        </div>
+        <div className="footer-links">
+          <p className="eyebrow">Studio</p>
+          <a href={studio.booking}>Free consultation</a>
+          <a href="/#portfolio">Portfolio</a>
+          <a href="/#pricing">Pricing &amp; policies</a>
+          <a href={studio.release} target="_blank" rel="noopener noreferrer">Existing clients · Release form ↗</a>
+        </div>
+        <div className="footer-links">
+          <p className="eyebrow">Connect</p>
+          <a href={'mailto:' + studio.email}>{studio.email}</a>
+          <a href={studio.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href={studio.facebook} target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          <a href={studio.google} target="_blank" rel="noopener noreferrer">Google reviews ↗</a>
+        </div>
+      </div>
+      <div className="shell footer-end"><span>© LBRL Tattoo Studio · Daniel Liberal</span><span>VANCOUVER / WA / USA</span></div>
+    </footer>
+  )
+}

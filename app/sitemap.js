@@ -1,13 +1,10 @@
 import { tattooServices } from '../lib/tattooServices'
+import { studio } from '../lib/studioPolicies'
 
-const origin = 'https://www.lbrltattoos.com'
 export default function sitemap() {
   return [
-    { url: origin + '/', changeFrequency: 'monthly', priority: 1 },
-    ...tattooServices.map(({ slug }) => ({
-      url: origin + '/tattoos/' + slug,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    })),
+    {url:studio.url+'/',changeFrequency:'monthly',priority:1},
+    {url:studio.url+'/booking',changeFrequency:'monthly',priority:0.9},
+    ...tattooServices.map(({slug})=>({url:studio.url+'/tattoos/'+slug,changeFrequency:'monthly',priority:0.8})),
   ]
 }
