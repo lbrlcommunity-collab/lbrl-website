@@ -24,7 +24,7 @@ export default function StudioHero({ onGuide }) {
         <div className="hero-copy">
           <div className="hero-identity">
             <span className="eyebrow"><span className="dot" />PRIVATE TATTOO STUDIO</span>
-            <span className="micro hero-place">VANCOUVER, WA / EST. 2013</span>
+            <span className="micro hero-place">VANCOUVER, WA</span>
           </div>
           <p className="hero-index">THE ART OF BODY HARMONY</p>
           <h1 id="hero-title">Art that<br />becomes <em>you.</em></h1>
