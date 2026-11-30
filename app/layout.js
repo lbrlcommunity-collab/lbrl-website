@@ -1,4 +1,5 @@
 import './globals.css'
+import './premium.css'
 export const metadata={
  metadataBase:new URL('https://www.lbrltattoos.com'),
  title:'LBRL Tattoo Studio | Custom Tattoos Vancouver WA',

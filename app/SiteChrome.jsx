@@ -23,7 +23,7 @@ export function SiteHeader() {
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map(([name, url]) => <a key={url} href={url}>{name}</a>)}
         </nav>
-        <a className="button primary header-cta" href={studio.booking}>Start a project ↗</a>
+        <a className="button primary header-cta" href={studio.booking}>Request consultation <span aria-hidden="true">↗</span></a>
         <button type="button" className="button outline menu-toggle" aria-expanded={open} aria-controls={open ? 'mobile-nav' : undefined} onClick={() => setOpen(v => !v)}>
           {open ? 'Close ×' : 'Menu +'}
         </button>

@@ -14,10 +14,10 @@ export default function BookingPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content" className="shell subpage">
-        <div className="page-heading">
+      <main id="main-content" className="shell subpage booking-page">
+        <div className="page-heading booking-heading">
           <p className="eyebrow">LBRL / Start a project</p>
-          <h1>Let's make something yours.</h1>
+          <h1>Something <em>yours.</em></h1>
           <p className="body-copy">{consultationPolicy} Share your idea, placement, approximate size and the feeling you want your tattoo to have.</p>
           <div className="actions">
             <a className="button primary" href="#request">Request a consultation ↓</a>
