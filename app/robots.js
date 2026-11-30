@@ -1,19 +1,2 @@
-export default function robots() {
-  return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-      },
-      {
-        userAgent: 'Googlebot',
-        allow: '/',
-      },
-      {
-        userAgent: 'Bingbot',
-        allow: '/',
-      },
-    ],
-    sitemap: 'https://www.lbrltattoos.com/sitemap.xml',
-  }
-}
+import { studio } from '../lib/studioPolicies'
+export default function robots(){return {rules:[{userAgent:'*',allow:'/'}],sitemap:studio.url+'/sitemap.xml'}}
