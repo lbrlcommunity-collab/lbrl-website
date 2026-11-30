@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { tattooServices, getTattooService } from '../../../lib/tattooServices'
+import { BOOKING_PATH } from '../../../lib/studioPolicies'
 
 const baseUrl = 'https://www.lbrltattoos.com'
 const cyan = '#7dd4c4', muted = '#a8b0ab', bg = '#1a1f1c'
@@ -29,7 +30,7 @@ export default function TattooServicePage({ params }) {
       <div style={{ maxWidth: 1080, margin: '0 auto' }}>
         <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap', borderBottom: border, paddingBottom: 24 }}>
           <a href="/" style={{ color: '#fff', fontSize: 24, letterSpacing: 5, textDecoration: 'none', fontWeight: 300 }}>LBRL</a>
-          <a href="https://ta2.do/Dani_lbrl" target="_blank" rel="noopener noreferrer" style={{ color: bg, background: cyan, padding: '12px 20px', borderRadius: 8, fontWeight: 600, fontSize: 13, textDecoration: 'none' }}>Book Consultation</a>
+          <a href={BOOKING_PATH} style={{ color: bg, background: cyan, padding: '12px 20px', borderRadius: 8, fontWeight: 600, fontSize: 13, textDecoration: 'none' }}>Request a Consultation</a>
         </header>
         <nav aria-label="Breadcrumb" style={{ color: muted, paddingTop: 28, fontSize: 13 }}>
           <a href="/" style={{ color: cyan }}>Home</a><span aria-hidden="true"> / </span>{service.short}
@@ -63,7 +64,7 @@ export default function TattooServicePage({ params }) {
             <p style={{ color: muted, lineHeight: 1.8, marginTop: 15 }}>{service.faq[1]}</p>
             <h2 style={{ fontSize: 27, fontWeight: 300, marginTop: 45 }}>Start Your Custom Tattoo</h2>
             <p style={{ color: muted, lineHeight: 1.8, marginTop: 14 }}>I work by appointment at my private studio in Vancouver, Washington. We can discuss your idea, placement and overall composition before booking a tattoo session.</p>
-            <a href="https://ta2.do/Dani_lbrl" target="_blank" rel="noopener noreferrer" style={{ background: cyan, color: bg, borderRadius: 8, display: 'inline-block', padding: '16px 25px', marginTop: 22, textDecoration: 'none', fontWeight: 600, fontSize: 13 }}>Start Your Consultation</a>
+            <a href={BOOKING_PATH} style={{ background: cyan, color: bg, borderRadius: 8, display: 'inline-block', padding: '16px 25px', marginTop: 22, textDecoration: 'none', fontWeight: 600, fontSize: 13 }}>Request a Free Consultation</a>
           </section>
         </article>
         <nav aria-label="Other tattoo services" style={{ borderTop: border, marginTop: 65, paddingTop: 30 }}>

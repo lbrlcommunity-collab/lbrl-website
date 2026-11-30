@@ -77,7 +77,7 @@ export default function ThankYouPage() {
           lineHeight: '1.7',
           marginBottom: '30px',
         }}>
-          Your booking request has been received. I'll review your submission and get back to you within 1-3 business days to confirm your appointment.
+          If you have submitted your inquiry, I aim to review it within 1–3 business days. A consultation is free, and a tattoo appointment is only confirmed after we agree on your project and arrange the deposit.
         </p>
 
         {/* What to Expect */}
@@ -109,13 +109,13 @@ export default function ThankYouPage() {
             <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
               <span style={{ color: colors.accentCyan, fontWeight: '600' }}>2.</span>
               <p style={{ color: colors.textSecondary, margin: 0, lineHeight: '1.6' }}>
-                You'll receive an email to confirm your consultation or session
+                I'll contact you to discuss your idea and arrange a consultation if appropriate
               </p>
             </div>
             <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
               <span style={{ color: colors.accentCyan, fontWeight: '600' }}>3.</span>
               <p style={{ color: colors.textSecondary, margin: 0, lineHeight: '1.6' }}>
-                Deposit secures your spot on the calendar
+                After we agree on the project, your tattoo deposit secures your spot on the calendar
               </p>
             </div>
           </div>

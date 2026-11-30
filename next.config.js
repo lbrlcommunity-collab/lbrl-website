@@ -27,10 +27,10 @@ const nextConfig = {
         destination: 'https://book.lbrltattoos.com/release-form',
         permanent: true,
       },
-      // Route old booking calendar to Tattoodo
+      // Route old booking calendar to the studio booking page
       {
         source: '/booking-calendar/:path*',
-        destination: 'https://ta2.do/Dani_lbrl',
+        destination: '/booking',
         permanent: true,
       },
       // Catch any old Wix copy-of duplicate pages

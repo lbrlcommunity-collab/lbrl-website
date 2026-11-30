@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useCallback } from 'react'
+import { consultationPolicy } from '../lib/studioPolicies'
 
 /**
  * WelcomeIntro — first-impression modal with the "How I Work" carousel.
@@ -14,14 +15,14 @@ import React, { useState, useEffect, useCallback } from 'react'
  *   // ...inside the return, near the top, alongside your other modals:
  *   <WelcomeIntro
  *     isLoading={isLoading}
- *     onBook={() => setTattoodoModalOpen(true)}
+ *     onBook={() => window.location.assign("/booking")}
  *   />
  *
  * Props:
  *   isLoading  - pass your existing isLoading state so the modal waits
  *                for the sacred-geometry loader to finish before appearing.
  *   onBook     - called when the user taps "Book Consultation". Wire it to
- *                your existing setTattoodoModalOpen(true).
+ *                the studio booking page.
  */
 
 const SLIDES = [
@@ -52,7 +53,7 @@ const SLIDES = [
   {
     tag: 'Reaching Out',
     title: 'Booking Note',
-    body: "If I don't reply instantly, I'm probably tattooing, designing, or catching up on client work. To start a project, send me your idea, placement, and a photo of the area.",
+    body: consultationPolicy + " To start a project, send me your idea, placement, and a photo of the area.",
     stripe: 'linear-gradient(90deg, #7dd4c4, #e8a87c)',
   },
 ]
@@ -214,7 +215,7 @@ export default function WelcomeIntro({ isLoading = false, onBook, onOpenChange, 
         {/* footer */}
         <div style={{ padding: '20px 32px 28px', borderTop: `1px solid ${c.borderSubtle}`, background: 'rgba(26,31,28,0.4)', position: 'relative', zIndex: 2, display: 'flex', gap: '12px' }}>
           <button onClick={close} style={{ padding: '14px 20px', background: 'transparent', color: c.textSecondary, border: `1px solid ${c.borderDefault}`, borderRadius: '8px', fontSize: '12px', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase', cursor: 'pointer' }}>Skip</button>
-          <button onClick={handleBook} style={{ flex: 1, padding: '14px 24px', background: c.accentCyan, color: c.bgDark, border: 'none', borderRadius: '8px', fontSize: '12px', fontWeight: 600, letterSpacing: '1.2px', textTransform: 'uppercase', cursor: 'pointer' }}>Book Consultation</button>
+          <button onClick={handleBook} style={{ flex: 1, padding: '14px 24px', background: c.accentCyan, color: c.bgDark, border: 'none', borderRadius: '8px', fontSize: '12px', fontWeight: 600, letterSpacing: '1.2px', textTransform: 'uppercase', cursor: 'pointer' }}>Request a Consultation</button>
         </div>
       </div>
     </div>

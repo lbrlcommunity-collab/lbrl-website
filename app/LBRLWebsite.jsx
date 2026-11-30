@@ -2,8 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react'
 import WelcomeIntro from './WelcomeIntro'
-const BOOKING_URL = 'https://ta2.do/Dani_lbrl'
-const RELEASE_URL = 'https://book.lbrltattoos.com/release-form'
+import { BOOKING_PATH, RELEASE_URL, priceCards, processSteps, faqs, depositPolicy, cancellationPolicy, latePolicy } from '../lib/studioPolicies'
 
 export default function LBRLWebsite() {
   const [scrolled, setScrolled] = useState(false)
@@ -20,8 +19,7 @@ export default function LBRLWebsite() {
   const [videoHasEntered, setVideoHasEntered] = useState(false)
   const [visibleCount, setVisibleCount] = useState(3)
   
-  // ========== TATTOODO MODAL STATE ==========
-  const [tattoodoModalOpen, setTattoodoModalOpen] = useState(false)
+  // ========== WELCOME GUIDE STATE ==========
   const [welcomeOpen, setWelcomeOpen] = useState(false)
   const [welcomeReopenSignal, setWelcomeReopenSignal] = useState(0)
 
@@ -45,37 +43,14 @@ export default function LBRLWebsite() {
     return () => { window.clearTimeout(exit); window.clearTimeout(done) }
   }, [])
 
-  // ========== LOAD TATTOODO SDK ASYNCHRONOUSLY (ORIGINAL RELIABLE FLOW) ==========
-  useEffect(() => {
-    // Preserve the existing Tattoodo integration until its SDK initialization
-    // lifecycle can be tested in the live deployment. Loading is non-blocking.
-    const sdkUrl = 'https://www.tattoodo.com/static/assets/sdk.js'
-    if (document.querySelector(`script[src="${sdkUrl}"]`)) return
-    const script = document.createElement('script')
-    script.src = sdkUrl
-    script.async = true
-    document.body.appendChild(script)
-  }, [])
-
   // One authority manages scrolling for every full-screen overlay.
   // Prevents the welcome and booking dialogs from restoring stale values.
   useEffect(() => {
-    if (!(welcomeOpen || tattoodoModalOpen || lightboxOpen || mobileMenuOpen)) return
+    if (!(welcomeOpen || lightboxOpen || mobileMenuOpen)) return
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => { document.body.style.overflow = previous }
-  }, [welcomeOpen, tattoodoModalOpen, lightboxOpen, mobileMenuOpen])
-
-  // ========== CLOSE MODAL ON ESCAPE KEY ==========
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && tattoodoModalOpen) {
-        setTattoodoModalOpen(false)
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [tattoodoModalOpen])
+  }, [welcomeOpen, lightboxOpen, mobileMenuOpen])
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') {
@@ -339,34 +314,10 @@ export default function LBRLWebsite() {
     return () => clearInterval(interval)
   }, [reviews.length])
 
-  const processSteps = [
-    { number: '01', title: 'Consultation', desc: 'We sit down and talk through your idea, placement, and vision. This is where the concept starts taking shape.' },
-    { number: '02', title: 'Design', desc: 'I develop your custom design and we meet for a revision session to finalize everything before your tattoo appointment.' },
-    { number: '03', title: 'Session', desc: 'Your session happens in my private studio. Bring a blanket, snacks, whatever helps you relax. The calmer you are, the smoother it goes.' },
-    { number: '04', title: 'Aftercare', desc: 'You leave with clear aftercare instructions and I walk you through what to expect as your piece heals.' },
-  ]
-
-  const faqs = [
-    { q: 'Am I eligible for a tattoo?', a: 'You must be 18 years or older and present a valid ID. No exceptions.' },
-    { q: 'What should I expect from a large-scale tattoo?', a: 'Large-scale projects like sleeves, back pieces, or full leg pieces require a real commitment of time and budget. These projects are completed over multiple sessions, and timelines vary depending on the design, your body, and how you sit. Rushing a tattoo usually affects the quality, so the focus is always on doing it right rather than doing it fast.' },
-    { q: 'How does pricing work?', a: 'Large-scale projects are priced at $260 per hour with a $300 deposit. Medium projects are a flat rate from $500 to $750 with a $250 deposit. Small tattoos have a $150 shop minimum, typically ranging from $150 to $350, with deposits from $50 to $100. All deposits go toward the final session.' },
-    { q: 'What\'s required to secure an appointment?', a: 'All appointments require a deposit, which secures your booking and covers design time. Deposits are applied toward the final session and are non-refundable.' },
-    { q: 'What if I need to cancel or reschedule?', a: 'Cancellations or reschedules made with less than 72 hours notice will result in the loss of the deposit. A new deposit is required to book again.' },
-    { q: 'Will I see the design before the tattoo?', a: 'For large-scale projects with a $300 deposit, a revision appointment is scheduled where you review up to three design directions. For medium and small tattoos, designs are reviewed on the day of the appointment. I don\'t send work-in-progress images beforehand, as reviewing in person leads to better results.' },
-    { q: 'How should I prepare for my session?', a: 'Get a good night\'s rest, eat beforehand, stay hydrated, and bring snacks if you\'d like. You\'re welcome to bring a blanket or anything that helps you stay comfortable during the session.' },
-    { q: 'What am I agreeing to when I book?', a: 'By booking an appointment, you acknowledge and agree to the pricing, deposit policy, and process outlined here. You\'re also agreeing to follow studio guidelines so the session runs smoothly.' },
-  ]
-
   const openLightbox = (index) => {
     setCurrentImage(index)
     setLightboxOpen(true)
   }
-
-  const TattoodoIcon = () => (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M4 4h16v4h-6v12h-4V8H4V4z"/>
-    </svg>
-  )
 
   return (
     <div style={{
@@ -380,59 +331,7 @@ export default function LBRLWebsite() {
     }}>
       <WelcomeIntro isLoading={isLoading} onOpenChange={setWelcomeOpen}
         reopenSignal={welcomeReopenSignal}
-        onBook={() => setTattoodoModalOpen(true)} />
-
-      {/* ========== TATTOODO EMBED MODAL ========== */}
-      <div
-        style={{
-          position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-          background: 'rgba(0, 0, 0, 0.9)', zIndex: 3000,
-          display: tattoodoModalOpen ? 'flex' : 'none',
-          alignItems: 'center', justifyContent: 'center', padding: '20px',
-        }}
-        onClick={() => setTattoodoModalOpen(false)}
-        aria-hidden={!tattoodoModalOpen}
-      >
-        <div
-          role={tattoodoModalOpen ? 'dialog' : undefined}
-          aria-modal={tattoodoModalOpen ? 'true' : undefined}
-          aria-label={tattoodoModalOpen ? 'Tattoodo booking form' : undefined}
-          style={{
-            background: colors.bgCard, borderRadius: '16px', width: '100%',
-            maxWidth: '600px', maxHeight: '90vh', overflow: 'hidden',
-            position: 'relative', border: `1px solid ${colors.borderDefault}`,
-          }}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div style={{
-            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-            padding: '20px 24px', borderBottom: `1px solid ${colors.borderSubtle}`,
-          }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <TattoodoIcon />
-              <span style={{ fontSize: '16px', fontWeight: '500', color: colors.textPrimary }}>Book via Tattoodo</span>
-            </div>
-            <button
-              onClick={() => setTattoodoModalOpen(false)}
-              aria-label="Close booking form"
-              style={{ background: 'none', border: 'none', color: colors.textSecondary, fontSize: '28px', cursor: 'pointer', lineHeight: 1, padding: '0', transition: 'color 0.3s' }}
-              onMouseOver={(e) => e.target.style.color = colors.textPrimary}
-              onMouseOut={(e) => e.target.style.color = colors.textSecondary}
-            >×</button>
-          </div>
-          <div style={{ padding: '24px', overflowY: 'auto', maxHeight: 'calc(90vh - 80px)' }}>
-            <div className="ta2do-booking-form" data-user="Dani_lbrl" style={{ minHeight: '400px' }} />
-            <div style={{ marginTop: '20px', textAlign: 'center', padding: '16px', background: colors.bgElevated, borderRadius: '8px' }}>
-              <p style={{ fontSize: '13px', color: colors.textMuted, marginBottom: '12px' }}>Having trouble? Book directly on Tattoodo:</p>
-              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" style={{
-                display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 20px',
-                background: colors.accentCyan, color: colors.bgDark, borderRadius: '6px',
-                fontSize: '12px', fontWeight: '600', textDecoration: 'none', textTransform: 'uppercase', letterSpacing: '1px',
-              }}><TattoodoIcon /> Open Tattoodo</a>
-            </div>
-          </div>
-        </div>
-      </div>
+        onBook={() => window.location.assign(BOOKING_PATH)} />
 
       {/* Lightweight LBRL entrance — short, accessible and GPU-friendly */}
       {isLoading && (
@@ -472,12 +371,11 @@ export default function LBRLWebsite() {
           <span style={{ fontSize: '20px', fontWeight: '300', letterSpacing: '4px', color: colors.textPrimary }}>LBRL</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }} className="desktop-nav">
-          <button onClick={() => setTattoodoModalOpen(true)} aria-label="Book via Tattoodo" style={{ background: 'none', border: 'none', color: colors.textSecondary, cursor: 'pointer', transition: 'all 0.3s ease', display: 'flex', alignItems: 'center', padding: '4px' }} onMouseOver={(e) => e.currentTarget.style.color = colors.accentCyan} onMouseOut={(e) => e.currentTarget.style.color = colors.textSecondary}><TattoodoIcon /></button>
           {['Portfolio', 'About', 'Process', 'Pricing', 'FAQs', 'Contact'].map((item) => (
             <a key={item} href={`#${item.toLowerCase()}`} style={{ color: colors.textSecondary, textDecoration: 'none', fontSize: '11px', letterSpacing: '1.5px', textTransform: 'uppercase', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = colors.accentCyan} onMouseOut={(e) => e.target.style.color = colors.textSecondary}>{item}</a>
           ))}
           <a href={RELEASE_URL} target="_blank" rel="noopener noreferrer" style={{ padding: '10px 20px', background: 'transparent', border: `1px solid ${colors.accentCyan}`, borderRadius: '6px', color: colors.accentCyan, fontSize: '11px', fontWeight: '500', letterSpacing: '1px', textTransform: 'uppercase', textDecoration: 'none', transition: 'all 0.3s ease' }} onMouseOver={(e) => { e.target.style.background = colors.accentCyan; e.target.style.color = colors.bgDark }} onMouseOut={(e) => { e.target.style.background = 'transparent'; e.target.style.color = colors.accentCyan }}>Release Form</a>
-          <button onClick={() => setTattoodoModalOpen(true)} style={{ padding: '10px 20px', background: colors.textPrimary, borderRadius: '6px', color: colors.bgDark, fontSize: '11px', fontWeight: '600', letterSpacing: '1px', textTransform: 'uppercase', border: 'none', cursor: 'pointer', transition: 'all 0.3s ease' }}>Book Now</button>
+          <a href={BOOKING_PATH} style={{ padding: '10px 20px', background: colors.textPrimary, borderRadius: '6px', color: colors.bgDark, fontSize: '11px', fontWeight: '600', letterSpacing: '1px', textTransform: 'uppercase', border: 'none', cursor: 'pointer', transition: 'all 0.3s ease' , textDecoration: 'none', display: 'inline-block' }}>Request a Consultation</a>
         </div>
         <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileMenuOpen} className="mobile-menu-btn" style={{ display: 'none', background: 'none', border: 'none', cursor: 'pointer', padding: '8px' }}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={colors.textPrimary} strokeWidth="2">{mobileMenuOpen ? <path d="M18 6L6 18M6 6l12 12" /> : <path d="M3 12h18M3 6h18M3 18h18" />}</svg>
@@ -487,7 +385,6 @@ export default function LBRLWebsite() {
       {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div style={{ position: 'fixed', top: '60px', left: 0, right: 0, bottom: 0, background: colors.bgDark, zIndex: 999, display: 'flex', flexDirection: 'column', padding: '40px 24px', gap: '24px' }}>
-          <button onClick={() => { setMobileMenuOpen(false); setTattoodoModalOpen(true) }} style={{ background: 'none', border: 'none', color: colors.textPrimary, fontSize: '18px', letterSpacing: '2px', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', padding: '0', textAlign: 'left' }}><TattoodoIcon /><span>Book on Tattoodo</span></button>
           <button type="button" onClick={() => { setMobileMenuOpen(false); showBookingGuide() }}
             style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', color: colors.accentCyan, fontSize: '18px', letterSpacing: '2px', textTransform: 'uppercase', cursor: 'pointer' }}>
             How I Work · Booking Guide
@@ -497,7 +394,7 @@ export default function LBRLWebsite() {
           ))}
           <div style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <a href={RELEASE_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)} style={{ padding: '14px 24px', background: 'transparent', border: `1px solid ${colors.accentCyan}`, borderRadius: '6px', color: colors.accentCyan, fontSize: '13px', fontWeight: '500', letterSpacing: '1px', textTransform: 'uppercase', textDecoration: 'none', textAlign: 'center' }}>Release Form</a>
-            <button onClick={() => { setMobileMenuOpen(false); setTattoodoModalOpen(true) }} style={{ padding: '14px 24px', background: colors.accentCyan, borderRadius: '6px', color: colors.bgDark, fontSize: '13px', fontWeight: '600', letterSpacing: '1px', textTransform: 'uppercase', border: 'none', cursor: 'pointer', textAlign: 'center' }}>Book Now</button>
+            <a href={BOOKING_PATH} onClick={() => setMobileMenuOpen(false)} style={{ padding: '14px 24px', background: colors.accentCyan, borderRadius: '6px', color: colors.bgDark, fontSize: '13px', fontWeight: '600', letterSpacing: '1px', textTransform: 'uppercase', border: 'none', cursor: 'pointer', textAlign: 'center', textDecoration: 'none' }}>Request a Consultation</a>
           </div>
         </div>
       )}
@@ -525,7 +422,7 @@ export default function LBRLWebsite() {
           Multi-award winning custom tattoos designed in harmony with your body. Every piece flows with your anatomy.
         </p>
         <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center', opacity: isLoading ? 0 : 1, transform: isLoading ? 'translateY(30px)' : 'translateY(0)', transition: 'all 0.6s ease 0.9s' }}>
-          <button onClick={() => setTattoodoModalOpen(true)} style={{ padding: '16px 32px', background: colors.accentCyan, color: colors.bgDark, borderRadius: '8px', fontSize: '13px', fontWeight: '600', letterSpacing: '1px', textTransform: 'uppercase', border: 'none', cursor: 'pointer', transition: 'all 0.3s ease' }}>Start Your Journey</button>
+          <a href={BOOKING_PATH} style={{ padding: '16px 32px', background: colors.accentCyan, color: colors.bgDark, borderRadius: '8px', fontSize: '13px', fontWeight: '600', letterSpacing: '1px', textTransform: 'uppercase', border: 'none', cursor: 'pointer', transition: 'all 0.3s ease' , textDecoration: 'none', display: 'inline-block' }}>Request a Consultation</a>
           <a href="#portfolio" style={{ padding: '16px 32px', background: 'transparent', border: `1px solid ${colors.borderDefault}`, color: colors.textPrimary, borderRadius: '8px', fontSize: '13px', fontWeight: '500', letterSpacing: '1px', textTransform: 'uppercase', textDecoration: 'none', transition: 'all 0.3s ease' }}>View Portfolio</a>
           <button type="button" onClick={showBookingGuide}
             style={{ padding: '16px 24px', background: 'transparent', border: 'none', color: colors.accentCyan, fontSize: '12px', fontWeight: 500, letterSpacing: '0.8px', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: '4px' }}>
@@ -665,32 +562,22 @@ export default function LBRLWebsite() {
             <p style={{ fontSize: '16px', color: colors.textSecondary, maxWidth: '600px', margin: '0 auto', lineHeight: '1.7' }}>Every project is different. Pricing depends on size, detail, and time. Here's a general breakdown.</p>
           </div>
           <div className={visibleSections['pricing'] ? 'animate-fadeInUp animate-delay-2' : 'animate-hidden'} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginBottom: '40px' }}>
-            <div style={{ background: colors.bgCard, borderRadius: '16px', padding: '32px', border: `1px solid ${colors.borderDefault}` }}>
-              <div style={{ fontSize: '12px', fontWeight: '600', color: colors.accentCyan, letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '12px' }}>Large-Scale Work</div>
-              <div style={{ fontSize: '32px', fontWeight: '300', color: colors.textPrimary, marginBottom: '8px' }}>$260<span style={{ fontSize: '16px', color: colors.textMuted }}>/hour</span></div>
-              <div style={{ fontSize: '14px', color: colors.accentCyan, marginBottom: '20px' }}>$300 deposit to book</div>
-              <p style={{ fontSize: '14px', color: colors.textSecondary, lineHeight: '1.7' }}>Half sleeves, full sleeves, back pieces, leg pieces. Your deposit goes toward the final session and includes a revision appointment where I present up to three design directions. Large projects get priority scheduling.</p>
-            </div>
-            <div style={{ background: colors.bgCard, borderRadius: '16px', padding: '32px', border: `1px solid ${colors.borderDefault}` }}>
-              <div style={{ fontSize: '12px', fontWeight: '600', color: colors.accentCyan, letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '12px' }}>Medium Work</div>
-              <div style={{ fontSize: '32px', fontWeight: '300', color: colors.textPrimary, marginBottom: '8px' }}>$500 to $750</div>
-              <div style={{ fontSize: '14px', color: colors.accentCyan, marginBottom: '20px' }}>$250 deposit to book</div>
-              <p style={{ fontSize: '14px', color: colors.textSecondary, lineHeight: '1.7' }}>Flat rate depending on detail. Design is prepared and reviewed the day of your session.</p>
-            </div>
-            <div style={{ background: colors.bgCard, borderRadius: '16px', padding: '32px', border: `1px solid ${colors.borderDefault}` }}>
-              <div style={{ fontSize: '12px', fontWeight: '600', color: colors.accentCyan, letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '12px' }}>Small Work</div>
-              <div style={{ fontSize: '32px', fontWeight: '300', color: colors.textPrimary, marginBottom: '8px' }}>$150 to $350</div>
-              <div style={{ fontSize: '14px', color: colors.accentCyan, marginBottom: '20px' }}>$50 to $100 deposit</div>
-              <p style={{ fontSize: '14px', color: colors.textSecondary, lineHeight: '1.7' }}>Names, symbols, simple designs. $150 minimum. Design reviewed day of session.</p>
-            </div>
+            {priceCards.map(card => (
+              <div key={card.key} style={{ background: colors.bgCard, borderRadius: '16px', padding: '32px', border: `1px solid ${colors.borderDefault}` }}>
+                <div style={{ fontSize: '12px', fontWeight: '600', color: colors.accentCyan, letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '12px' }}>{card.title}</div>
+                <div style={{ fontSize: '32px', fontWeight: '300', color: colors.textPrimary, marginBottom: '8px' }}>{card.price}{card.unit && <span style={{ fontSize: '16px', color: colors.textMuted }}>{card.unit}</span>}</div>
+                <div style={{ fontSize: '14px', color: colors.accentCyan, marginBottom: '20px' }}>{card.deposit}</div>
+                <p style={{ fontSize: '14px', color: colors.textSecondary, lineHeight: '1.7' }}>{card.description}</p>
+              </div>
+            ))}
           </div>
           <div style={{ background: colors.bgElevated, borderRadius: '12px', padding: '24px 32px', marginBottom: '30px' }}>
             <h3 style={{ fontSize: '14px', fontWeight: '600', color: colors.textPrimary, marginBottom: '12px' }}>Deposits & Cancellations</h3>
-            <p style={{ fontSize: '14px', color: colors.textSecondary, lineHeight: '1.7', margin: 0 }}>All deposits are non-refundable. Cancellations or reschedules with less than 72 hours notice forfeit the deposit. Arrivals more than 30 minutes late without notice count as a no-show.</p>
+            <p style={{ fontSize: '14px', color: colors.textSecondary, lineHeight: '1.7', margin: 0 }}>{depositPolicy} {cancellationPolicy} {latePolicy}</p>
           </div>
           <div style={{ textAlign: 'center' }}>
-            <p style={{ fontSize: '16px', color: colors.textSecondary, marginBottom: '20px' }}>Not sure where your project fits? I'll help you figure that out during the consultation.</p>
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', padding: '16px 40px', background: colors.accentCyan, color: colors.bgDark, borderRadius: '8px', fontSize: '14px', fontWeight: '600', textDecoration: 'none', letterSpacing: '1px', textTransform: 'uppercase', transition: 'all 0.3s ease' }}>Book Consultation</a>
+            <p style={{ fontSize: '16px', color: colors.textSecondary, marginBottom: '20px' }}>Not sure where your project fits? We'll figure it out together during your free consultation.</p>
+            <a href={BOOKING_PATH} style={{ display: 'inline-block', padding: '16px 40px', background: colors.accentCyan, color: colors.bgDark, borderRadius: '8px', fontSize: '14px', fontWeight: '600', textDecoration: 'none', letterSpacing: '1px', textTransform: 'uppercase', transition: 'all 0.3s ease' }}>Request a Consultation</a>
           </div>
         </div>
       </section>
@@ -757,16 +644,15 @@ export default function LBRLWebsite() {
         <div className={visibleSections['contact'] ? 'animate-fadeInUp' : 'animate-hidden'} style={{ maxWidth: '600px', margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
           <p style={{ fontSize: '12px', fontWeight: '500', color: colors.accentCyan, letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '16px' }}>Contact</p>
           <h2 style={{ fontSize: 'clamp(28px, 4vw, 36px)', fontWeight: '300', marginBottom: '24px' }}>Ready to Start?</h2>
-          <p style={{ fontSize: '16px', color: colors.textSecondary, lineHeight: '1.7', marginBottom: '32px' }}>Fill out the booking form to schedule your consultation. I'll review your idea and get back to you within 1-3 business days.</p>
+          <p style={{ fontSize: '16px', color: colors.textSecondary, lineHeight: '1.7', marginBottom: '32px' }}>Start with a free consultation request. I'll review your idea and aim to get back to you within 1–3 business days. Tattoo appointments are confirmed separately.</p>
           <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '40px' }}>
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" style={{ padding: '16px 32px', background: colors.accentCyan, color: colors.bgDark, borderRadius: '8px', fontSize: '13px', fontWeight: '600', letterSpacing: '1px', textTransform: 'uppercase', textDecoration: 'none' }}>Book Consultation</a>
+            <a href={BOOKING_PATH} style={{ padding: '16px 32px', background: colors.accentCyan, color: colors.bgDark, borderRadius: '8px', fontSize: '13px', fontWeight: '600', letterSpacing: '1px', textTransform: 'uppercase', textDecoration: 'none' }}>Request a Consultation</a>
             <a href={RELEASE_URL} target="_blank" rel="noopener noreferrer" style={{ padding: '16px 32px', background: 'transparent', border: `1px solid ${colors.accentCyan}`, color: colors.accentCyan, borderRadius: '8px', fontSize: '13px', fontWeight: '500', letterSpacing: '1px', textTransform: 'uppercase', textDecoration: 'none' }}>Release Form</a>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center' }}>
             <p style={{ fontSize: '14px', color: colors.textSecondary }}>📍 9013 NE Hwy 99, Vancouver, WA 98665</p>
             <p style={{ fontSize: '14px', color: colors.textSecondary }}>✉️ Liberaltattoos@gmail.com</p>
             <div style={{ display: 'flex', gap: '20px', marginTop: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
-              <button onClick={() => setTattoodoModalOpen(true)} style={{ display: 'flex', alignItems: 'center', gap: '8px', color: colors.accentCyan, background: 'none', border: 'none', cursor: 'pointer', transition: 'opacity 0.3s', padding: '0', fontSize: '14px' }} onMouseOver={(e) => e.currentTarget.style.opacity = '0.7'} onMouseOut={(e) => e.currentTarget.style.opacity = '1'}><TattoodoIcon /><span>Tattoodo</span></button>
               <a href="https://instagram.com/danilbrl_tattoo" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: colors.accentCyan, textDecoration: 'none', transition: 'opacity 0.3s' }} onMouseOver={(e) => e.currentTarget.style.opacity = '0.7'} onMouseOut={(e) => e.currentTarget.style.opacity = '1'}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                 <span style={{ fontSize: '14px' }}>@danilbrl_tattoo</span>
@@ -845,7 +731,6 @@ export default function LBRLWebsite() {
           display: block;
         }
 
-        .ta2do-booking-form { width: 100%; min-height: 400px; }
 
         /* Minimal brand transition: no particles, glows, SVG filters or blurs. */
         .loader-screen { isolation: isolate; user-select: none; }
