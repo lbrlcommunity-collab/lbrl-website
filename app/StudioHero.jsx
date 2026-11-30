@@ -6,7 +6,7 @@ import { studio } from '../lib/studioPolicies'
 
 // Existing studio photographs, not stock or generated replacement art.
 const selectedWork = [
-  { path: '/portfolio/japanese/IMG_9844.jpeg', label: 'Neo-Japanese', detail: 'Full sleeve' },
+  { path: '/portfolio/japanese/IMG_9844.jpeg', label: 'Neo-Japanese', detail: 'Neck composition' },
   { path: '/portfolio/blackwork/IMG_4430.webp', label: 'Blackwork', detail: 'Anatomical flow' },
   { path: '/portfolio/ornamental/IMG_0735.webp', label: 'Ornamental', detail: 'Leg composition' },
   { path: '/portfolio/floral/IMG_1222.jpeg', label: 'Botanical', detail: 'Organic form' },
