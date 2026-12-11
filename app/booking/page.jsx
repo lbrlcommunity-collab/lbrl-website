@@ -1,3 +1,4 @@
+import BookingReference from './BookingReference'
 import BookingForm from './BookingForm'
 import { SiteHeader, SiteFooter } from '../SiteChrome'
 import { PriceGrid, FAQList } from '../StudioInfo'
@@ -29,6 +30,7 @@ export default function BookingPage() {
           <p className="eyebrow">01 / Your idea</p>
           <h2>Tell me about your tattoo.</h2>
           <p className="body-copy">Have your references and a clear photo of the area ready. {eligibilityPolicy} Please do not submit medical records or ID documents through the inquiry form.</p>
+          <BookingReference />
           <BookingForm />
         </section>
         <section className="subsection">

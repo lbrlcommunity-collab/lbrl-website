@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import PhotoArchive from '../../PhotoArchive'
 import { notFound } from 'next/navigation'
 import { SiteHeader, SiteFooter } from '../../SiteChrome'
 import { blackworkSleevePath, workGalleries } from '../../../lib/workGalleries'
@@ -49,11 +50,11 @@ export default function StyleGallery({params}) {
         <div className="actions"><a className="text-link" href={'/tattoos/'+gallery.service}>Planning a {gallery.name.toLowerCase()} tattoo ↗</a><a className="text-link" href="/booking">Request a consultation ↗</a></div>
       </div>
       {gallery.slug==='blackwork' && <p className="body-copy"><a className="text-link" href={blackworkSleevePath}>Featured project · A negative space sleeve in three views ↗</a></p>}
-      <div className="work-photos">{photos.map(({id,image,alt}, index) =>
-        <figure key={id}><a href={image} aria-label={'Open full photograph: '+alt}>
+      <PhotoArchive photos={photos}><div className="work-photos">{photos.map(({id,image,alt}, index) =>
+        <figure key={id} id={'photo-'+id}><a data-photo="" aria-haspopup="dialog" href={image} aria-label={'Open full photograph: '+alt}>
           <Image src={image} alt={alt} width={640} height={800} sizes="(max-width: 650px) 90vw, (max-width: 900px) 43vw, (max-width: 1250px) 29vw, 360px" priority={index===0} />
         </a><figcaption>{alt}</figcaption></figure>
-      )}</div>
+      )}</div></PhotoArchive>
       <nav className="actions after-grid" aria-label="Other tattoo portfolios">
         {workGalleries.filter(item=>item.slug!==gallery.slug).map(item => <a className="button outline" href={'/work/'+item.slug} key={item.slug}>{item.name} portfolio ↗</a>)}
       </nav>

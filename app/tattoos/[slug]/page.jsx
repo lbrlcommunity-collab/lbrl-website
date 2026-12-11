@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { blackworkSleevePath, workGalleries } from '../../../lib/workGalleries'
+import PhotoArchive from '../../PhotoArchive'
 import { notFound } from 'next/navigation'
 import { tattooServices, getTattooService } from '../../../lib/tattooServices'
 import { pageMetadata } from '../../../lib/pageMetadata'
@@ -53,7 +54,7 @@ export default function TattooServicePage({params}) {
         </section>
         <section className="subsection">
           <p className="eyebrow">02 / Selected work</p><h2>Tattoo portfolio.</h2>
-          <div className="service-gallery">{s.images.map(([p,a])=><figure key={p}><Image src={'/portfolio/'+p} alt={a} sizes="(max-width: 650px) 90vw, (max-width: 1200px) 44vw, 540px" width="480" height="600" loading="lazy" decoding="async"/><figcaption>{a}</figcaption></figure>)}</div>
+          <PhotoArchive photos={s.images.map(([file, alt]) => ({image: '/portfolio/' + file, alt}))}><div className="service-gallery">{s.images.map(([p,a])=><figure key={p}><a data-photo="" aria-haspopup="dialog" href={'/portfolio/'+p}><Image src={'/portfolio/'+p} alt={a} sizes="(max-width: 650px) 90vw, (max-width: 1200px) 44vw, 540px" width="480" height="600" loading="lazy" decoding="async"/></a><figcaption>{a}</figcaption></figure>)}</div></PhotoArchive>
           <div className="actions after-grid"><a className="button outline" href={gallery ? '/work/'+gallery.slug : '/work'}>{gallery ? 'Full '+gallery.name.toLowerCase()+' portfolio' : 'Explore all tattoo portfolios'} ↗</a>{['blackwork-vancouver-wa','sleeves-vancouver-wa'].includes(s.slug) && <a className="text-link" href={blackworkSleevePath}>See a negative space sleeve from three angles ↗</a>}</div>
         </section>
         <section className="subsection">

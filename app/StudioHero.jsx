@@ -74,7 +74,9 @@ export default function StudioHero({ onGuide }) {
             </div>
             <figcaption className="exhibit-caption" aria-live="polite">
               <div><span className="eyebrow">{work?.label || 'Original work'}</span><strong>{work?.detail || 'Custom tattoo'}</strong></div>
-              <StudioIntro />
+              <a className="exhibit-gallery-link" href={'/work/' + work.item.style} aria-label={'View ' + work.label + ' portfolio'}>
+                <StudioIntro /><span>View portfolio ↗</span>
+              </a>
             </figcaption>
           </figure>
           <div className="exhibit-selector" role="group" aria-label="Select featured tattoo">
