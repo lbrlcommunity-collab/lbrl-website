@@ -9,6 +9,7 @@ const links = [
   ['Process', '/#process'],
   ['Pricing', '/#pricing'],
   ['FAQ', '/#faqs'],
+  ['Shop', studio.shop],
 ]
 
 export function SiteHeader() {
@@ -21,7 +22,7 @@ export function SiteHeader() {
           <span>LBRL<small>TATTOO STUDIO</small></span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
-          {links.map(([name, url]) => <a key={url} href={url}>{name}</a>)}
+          {links.map(([name, url]) => <a key={url} href={url}>{name}{url === studio.shop && <span aria-hidden="true"> ↗</span>}</a>)}
         </nav>
         <a className="button primary header-cta" href={studio.booking}>Request consultation <span aria-hidden="true">↗</span></a>
         <button type="button" className="button outline menu-toggle" aria-expanded={open} aria-controls={open ? 'mobile-nav' : undefined} onClick={() => setOpen(v => !v)}>
@@ -50,6 +51,7 @@ export function SiteFooter() {
           <p className="eyebrow">Studio</p>
           <a href={studio.booking}>Free consultation</a>
           <a href="/#portfolio">Portfolio</a>
+          <a href={studio.shop}>Procreate brushes ↗</a>
           <a href="/#pricing">Pricing &amp; policies</a>
           <a href={studio.release} target="_blank" rel="noopener noreferrer">Existing clients · Release form ↗</a>
         </div>

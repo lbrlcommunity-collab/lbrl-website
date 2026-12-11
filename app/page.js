@@ -1,28 +1,24 @@
 import LBRLWebsite from './LBRLWebsite'
 import { studio, faqs } from '../lib/studioPolicies'
 
-export const metadata = {
+import { pageMetadata } from '../lib/pageMetadata'
+
+export const metadata = pageMetadata({
   title: 'Custom Tattoo Studio in Vancouver, WA | LBRL Tattoo Studio',
-  description: 'Custom Japanese-inspired, blackwork, ornamental and floral tattoos, plus full sleeves in Vancouver, Washington. Explore original work by Daniel Liberal at LBRL.',
-  alternates: { canonical: 'https://www.lbrltattoos.com/' },
-  openGraph: {
-    title: 'Custom Tattoo Studio in Vancouver, WA | LBRL',
-    description: 'Explore custom large-scale tattoos, sleeves, Japanese-inspired, blackwork, ornamental and floral designs in Vancouver, WA.',
-    url: 'https://www.lbrltattoos.com/',
-  },
-}
+  description: 'Explore custom tattoo sleeves, Japanese-inspired work, blackwork and botanical tattoos by Daniel Liberal in Vancouver, WA. View the portfolio or request a consultation.',
+  path: '/', image: '/portfolio/japanese/IMG_9844.jpeg', alt: 'Neo-Japanese neck tattoo with a mask and cherry blossoms by Daniel Liberal',
+})
 
 // ========== LOCAL BUSINESS SCHEMA ==========
 const localBusinessSchema = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': 'TattooParlor',
   '@id': 'https://www.lbrltattoos.com/#business',
-  additionalType: 'https://schema.org/TattooParlor',
   name: 'LBRL Tattoo Studio',
   alternateName: 'LBRL Tattoos',
   description:
     'Multi-award winning custom tattoo studio specializing in Japanese, blackwork, ornamental, and botanical fine line tattoos. Body Harmony approach designs each piece to flow with your natural anatomy.',
-  url: 'https://www.lbrltattoos.com',
+  url: studio.url + '/',
   telephone: '+1-360-901-0636',
   email: 'Liberaltattoos@gmail.com',
   address: {
@@ -38,7 +34,8 @@ const localBusinessSchema = {
     latitude: 45.6879,
     longitude: -122.6578,
   },
-  image: 'https://www.lbrltattoos.com/Tribal%20Logo.jpg',
+  logo: studio.url + '/Tribal%20Logo.jpg',
+  image: [studio.url + '/portfolio/japanese/IMG_9844.jpeg', studio.url + '/portfolio/blackwork/IMG_4430.webp'],
   priceRange: '$$-$$$',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -55,18 +52,19 @@ const localBusinessSchema = {
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: 'Medium Custom Tattoo' },
         priceCurrency: 'USD',
-        price: String(studio.mediumMin),
+        priceSpecification: { '@type': 'PriceSpecification', minPrice: studio.mediumMin, maxPrice: studio.mediumMax, priceCurrency: 'USD' },
       },
       {
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: 'Small Custom Tattoo' },
         priceCurrency: 'USD',
-        price: String(studio.smallMin),
+        priceSpecification: { '@type': 'PriceSpecification', minPrice: studio.smallMin, maxPrice: studio.smallMax, priceCurrency: 'USD' },
       },
     ],
   },
   founder: {
     '@type': 'Person',
+    '@id': studio.url + '/#daniel-liberal',
     name: 'Daniel Liberal',
     jobTitle: 'Lead Artist & Owner',
     knowsAbout: ['Japanese Tattoo', 'Blackwork', 'Ornamental Tattoo', 'Botanical Fine Line', 'Body Harmony Tattoo Design'],
@@ -78,6 +76,12 @@ const localBusinessSchema = {
     'https://www.facebook.com/lbrltattoos',
     'https://www.tattoodo.com/Dani_lbrl',
   ],
+}
+
+const siteSchema = {
+  '@context': 'https://schema.org', '@type': 'WebSite',
+  '@id': studio.url + '/#website', url: studio.url + '/', name: studio.name,
+  alternateName: 'LBRL Tattoos', publisher: { '@id': studio.url + '/#business' },
 }
 
 // ========== FAQ SCHEMA ==========
@@ -94,6 +98,7 @@ const faqSchema = {
 export default function Home() {
   return (
     <>
+      <script id="lbrl-website" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }} />
       <script id="lbrl-local-business" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema).replace(/</g, "\\u003c") }} />
       <script id="lbrl-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
       <LBRLWebsite />
