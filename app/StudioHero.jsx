@@ -1,7 +1,8 @@
 'use client'
 import Image from 'next/image'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import StudioIntro from './StudioIntro'
 import { portfolioItems } from '../lib/studioContent'
 import { studio } from '../lib/studioPolicies'
 
@@ -15,8 +16,26 @@ const selectedWork = [
 
 export default function StudioHero({ onGuide }) {
   const [active, setActive] = useState(0)
+  const [requested, setRequested] = useState(0)
+  const [underlay, setUnderlay] = useState(null)
+  const latest = useRef(0)
   const work = selectedWork[active]
-  const art = work?.item || portfolioItems[0]
+  const layers = [...new Set([underlay, active, requested])].filter(index => index !== null)
+
+  function select(index) {
+    latest.current = index
+    setRequested(index)
+    if (index === underlay) {
+      setUnderlay(active)
+      setActive(index)
+    }
+  }
+
+  function showLoaded(index) {
+    if (latest.current !== index || index === active) return
+    setUnderlay(active)
+    setActive(index)
+  }
 
   return (
     <section className="premium-hero" aria-labelledby="hero-title">
@@ -27,7 +46,7 @@ export default function StudioHero({ onGuide }) {
             <span className="eyebrow"><span className="dot" />PRIVATE TATTOO STUDIO</span>
             <span className="micro hero-place">VANCOUVER, WA</span>
           </div>
-          <h1 id="hero-title"><span className="hero-index">CUSTOM TATTOOS BY DANIEL LIBERAL</span>Art that<br />becomes <em>you.</em></h1>
+          <h1 id="hero-title"><span className="hero-index">CUSTOM TATTOOS BY DANIEL LIBERAL</span><span className="hero-line">Art that</span><span className="hero-line">becomes <em>you.</em></span></h1>
           <span className="hero-rule" aria-hidden="true" />
           <p className="hero-description">Daniel Liberal designs custom sleeves, back pieces and large-scale tattoos around the way your body moves. Visit his private studio in Vancouver, Washington, by appointment.</p>
           <div className="actions hero-actions">
@@ -43,17 +62,25 @@ export default function StudioHero({ onGuide }) {
           <div className="exhibit-top"><span>SELECTED WORK / LBRL</span><span>{String(active + 1).padStart(2,'0')} — {String(selectedWork.length).padStart(2,'0')}</span></div>
           <figure className="exhibit-figure">
             <div className="exhibit-image">
-              <Image key={art.image} sizes="(max-width: 850px) 90vw, (max-width: 1300px) 42vw, 520px" src={art.image} alt={art.alt} width="900" height="1080" priority={active === 0} decoding="async" />
+              {layers.map(index => {
+                const photo = selectedWork[index].item
+                const isFront = index === active
+                return <Image key={photo.image} className={isFront ? 'exhibit-front' : index === underlay ? 'exhibit-underlay' : 'exhibit-pending'}
+                  sizes="(max-width: 760px) 94vw, (max-width: 1300px) 44vw, 620px"
+                  src={photo.image} alt={isFront ? photo.alt : ''} aria-hidden={!isFront}
+                  width={900} height={1080} priority={index === 0} loading={index === 0 ? undefined : 'eager'}
+                  onLoad={() => showLoaded(index)} onError={() => { if (latest.current === index) select(active) }} />
+              })}
             </div>
             <figcaption className="exhibit-caption" aria-live="polite">
               <div><span className="eyebrow">{work?.label || 'Original work'}</span><strong>{work?.detail || 'Custom tattoo'}</strong></div>
-              <span className="exhibit-mark" aria-hidden="true">L.</span>
+              <StudioIntro />
             </figcaption>
           </figure>
           <div className="exhibit-selector" role="group" aria-label="Select featured tattoo">
             {selectedWork.map((entry,index) => (
-              <button type="button" key={entry.path} aria-pressed={active === index} className={'exhibit-option ' + (active === index ? 'is-active' : '')} onClick={() => setActive(index)}>
-                <span className="exhibit-option-index">{String(index + 1).padStart(2,'0')}</span>
+              <button type="button" key={entry.path} aria-pressed={active === index} className={'exhibit-option ' + (active === index ? 'is-active' : '')} onClick={() => select(index)}>
+                <Image className="exhibit-swatch" src={entry.item.image} alt="" width={48} height={48} sizes="48px" />
                 <span>{entry.label}</span>
               </button>
             ))}
