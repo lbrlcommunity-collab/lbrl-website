@@ -1,0 +1,74 @@
+.desk-mode { flex-wrap: wrap; gap: 8px; }
+.desk-planner { min-width: 0; }
+.planner-demo { margin: 23px 0 0; color: var(--warm); font-size: .85rem; }
+.planner-heading, .planner-month, .planner-calendar-foot, .planner-project-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.desk-planner h2, .planner-heading h2 { margin: 14px 0; }
+.planner-agenda, .planner-card, .planner-calendar, .planner-project {
+  min-width: 0; border: 1px solid var(--line); background: var(--surface); border-radius: 4px;
+}
+.planner-agenda { padding: clamp(16px, 2.5vw, 30px); }
+.planner-agenda h3, .planner-month h3 { text-transform: capitalize; }
+.planner-agenda ul, .planner-timeline { padding: 0; list-style: none; }
+.planner-agenda li { display: grid; grid-template-columns: 74px 1fr auto auto; align-items: center; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.planner-agenda li:last-child { border-bottom: 0; padding-bottom: 0; }
+.planner-time, .planner-who { display: grid; min-width: 0; }
+.planner-time { font-variant-numeric: tabular-nums; }
+.planner-time time { color: var(--accent); font-size: 1.05rem; }
+.planner-time small, .planner-who p, .planner-empty, .planner-notes dt, .planner-session p { color: var(--muted); }
+.planner-who h4, .planner-card h4 { margin: 0; font-size: 1rem; font-weight: 600; }
+.planner-empty { margin-top: 12px; }
+.planner-status { display: inline-flex; align-items: center; gap: 8px; justify-self: start; font-size: .86rem; white-space: nowrap; }
+.planner-status::before { content: ''; width: 8px; height: 8px; border: 1px solid currentColor; border-radius: 50%; }
+.status-signed { color: var(--accent); }
+.status-signed::before { background: currentColor; }
+.status-pending { color: #efc498; }
+.status-review { color: #d1b8ed; }
+.status-review::before { border-radius: 0; transform: rotate(45deg); }
+.status-consult { color: var(--muted); }
+.planner-upcoming { margin-top: 28px; }
+.planner-upcoming button { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; width: 100%; text-align: left; }
+.planner-upcoming span { color: var(--muted); }
+.planner-calendar-layout { display: grid; align-items: start; grid-template-columns: minmax(290px, .9fr) minmax(0, 1.4fr); gap: 16px; }
+.planner-calendar { padding: clamp(10px, 2vw, 22px); }
+.planner-month > div { display: flex; gap: 5px; }
+.planner-month button { min-width: 44px; font-size: 1.25rem; line-height: 1; }
+.planner-month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 14px 0; gap: 2px; }
+.planner-month-grid > span { text-align: center; color: var(--muted); font-size: .82rem; }
+.planner-month-grid button { position: relative; min-width: 0; padding: 4px 0 9px; border-color: transparent; }
+.planner-month-grid button[aria-current=date] { border-color: var(--accent); }
+.planner-month-grid button:hover { border-color: var(--warm); }
+.planner-month-grid i, .planner-calendar-foot i { display: inline-block; height: 5px; width: 5px; border-radius: 50%; background: currentColor; }
+.planner-month-grid i { position: absolute; bottom: 5px; }
+.planner-calendar-foot { border-top: 1px solid var(--line); padding-top: 10px; font-size: .85rem; }
+.planner-calendar-foot span { color: var(--muted); }
+.planner-calendar-foot i { margin-right: 6px; }
+.planner-calendar-layout .planner-agenda li { grid-template-columns: auto 1fr; align-items: start; }
+.planner-calendar-layout .planner-agenda li > button { justify-self: end; }
+.planner-project { padding: clamp(15px, 2.5vw, 30px); }
+.planner-project-head { display: block; }
+.planner-project-head p, .desk-planner article small { color: var(--warm); }
+.planner-project-head h3 { font-size: clamp(2rem, 4vw, 3rem); margin: 4px 0 16px; }
+.planner-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-block: 1px solid var(--line); padding: 16px 0; margin-bottom: 24px; }
+.planner-notes dt, .planner-session dt { font-size: .85rem; margin-bottom: 3px; }
+.planner-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: start; gap: 16px; }
+.planner-card { padding: clamp(12px, 2vw, 22px); }
+.planner-timeline li { margin-top: 8px; }
+.planner-timeline button { width: 100%; justify-content: space-between; gap: 8px; text-align: left; }
+.planner-timeline button small { display: block; }
+.planner-timeline button > span:last-child { font-size: .85rem; }
+.planner-session h5 { font-size: .9rem; font-weight: 600; margin: 16px 0 4px; }
+.planner-session p { margin: 6px 0 12px; }
+.planner-session details { margin: 14px 0; }
+.planner-session summary { color: var(--accent); cursor: pointer; padding: 10px 0; }
+.planner-session summary:focus-visible { outline: 2px solid var(--accent); }
+.planner-session dl { padding-left: 12px; border-left: 1px solid var(--line); }
+.planner-session dt { margin-top: 8px; color: var(--muted); }
+.planner-session .planner-quiet { display: block; margin-top: 18px; }
+@media(max-width: 760px) {
+  .planner-calendar-layout, .planner-split, .planner-notes { grid-template-columns: 1fr; }
+  .planner-notes { gap: 12px; }
+  .planner-agenda li { grid-template-columns: 64px 1fr; gap: 10px; }
+  .planner-agenda li > button { justify-self: end; }
+}
