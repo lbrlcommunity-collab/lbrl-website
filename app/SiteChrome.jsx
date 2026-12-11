@@ -59,6 +59,7 @@ export function SiteFooter() {
         </div>
         <div className="footer-links">
           <p className="eyebrow">Connect</p>
+          <a href={'tel:' + studio.phone}>Call (360) 901-0636</a>
           <a href={'mailto:' + studio.email}>{studio.email}</a>
           <a href={studio.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
           <a href={studio.facebook} target="_blank" rel="noopener noreferrer">Facebook ↗</a>
