@@ -18,11 +18,11 @@ export default function BookingPage() {
       <main id="main-content" className="shell subpage booking-page">
         <div className="page-heading booking-heading">
           <p className="eyebrow">LBRL / Start a project</p>
-          <h1>Something <em>yours.</em></h1>
+          <h1>Your tattoo <em>consultation.</em></h1>
           <p className="body-copy">{consultationPolicy} Tell Daniel about your idea, placement and approximate size to plan your tattoo consultation in Vancouver, WA.</p>
           <div className="actions">
             <a className="button primary" href="#request">Request a consultation ↓</a>
-            <a className="button outline" href="/#portfolio">Explore the work ↗</a>
+            <a className="button outline" href="/work">Explore the work ↗</a>
           </div>
         </div>
         <section id="request" className="subsection">

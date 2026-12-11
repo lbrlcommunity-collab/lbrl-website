@@ -91,7 +91,7 @@ body { background: var(--bg); color: var(--ink); }
 .hero-copy { min-width: 0; position: relative; }
 .hero-identity { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; border-bottom: 1px solid rgba(197,187,162,.22); padding-bottom: 18px; }
 .hero-place { font-size: 10px; letter-spacing: .09em; }
-.premium-hero .hero-index { color: var(--warm); font-size: 11px; margin: clamp(26px,5vw,70px) 0 20px; letter-spacing: .23em; }
+.premium-hero .hero-index { display:block; font-family:var(--sans, sans-serif); line-height:1.5; color: var(--warm); font-size: 11px; margin: clamp(26px,5vw,70px) 0 20px; letter-spacing: .23em; }
 .premium-hero h1 { font-size: clamp(62px,7.2vw,114px); line-height: .99; letter-spacing: -.075em; font-weight: 400; margin: 0; }
 .premium-hero h1 em,.contact h2 em,.booking-heading h1 em { color: var(--accent); font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -.07em; }
 .hero-rule { display: block; width: 78px; height: 1px; background: linear-gradient(90deg,var(--warm),transparent); margin: 30px 0 22px; }
@@ -281,3 +281,17 @@ body { background: var(--bg); color: var(--ink); }
   .exhibit-image img,.section-heading,.artist-photo,.specialty-heading { animation: none !important; }
   .button,.gallery-card img,.specialty img { transition: none !important; }
 }
+
+.work-index,.work-photos { display:grid; gap:clamp(16px,2.7vw,38px); }
+.work-index { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.work-tile,.work-photos figure { min-width:0; margin:0; border-bottom:1px solid var(--line); }
+.work-tile img,.work-photos img { display:block; width:100%; height:auto; object-fit:cover; background:var(--panel); }
+.work-tile img { aspect-ratio:1; }
+.work-tile > div { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 12px; padding:.85rem 0; }
+.work-tile h2 { font-size:clamp(1.65rem,3.5vw,3rem); margin:0; }
+.work-tile span,.work-photos figcaption { color:var(--muted); font-size:.88rem; line-height:1.5; }
+.work-photos { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.work-photos img { aspect-ratio:4/5; }
+.work-photos figcaption { padding:10px 0 14px; }
+@media (max-width:900px) { .work-photos { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:650px) { .work-photos,.work-index { grid-template-columns:1fr; } }

@@ -13,12 +13,12 @@ const nextConfig = {
       // Old Wix routes still indexed by Google
       {
         source: '/gallery',
-        destination: '/#portfolio',
+        destination: '/work',
         permanent: true,
       },
       {
         source: '/about-1',
-        destination: '/#about',
+        destination: '/artist/daniel-liberal',
         permanent: true,
       },
       // Route to Wix booking site
