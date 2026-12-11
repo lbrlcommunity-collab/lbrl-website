@@ -29,7 +29,7 @@ export default function StudioHero({ onGuide }) {
           <p className="hero-index">THE ART OF BODY HARMONY</p>
           <h1 id="hero-title">Art that<br />becomes <em>you.</em></h1>
           <span className="hero-rule" aria-hidden="true" />
-          <p className="hero-description">Large-scale custom tattoos, designed around the anatomy of your body. Art that moves with you, not just art placed on you.</p>
+          <p className="hero-description">Daniel Liberal designs custom sleeves, back pieces and large-scale tattoos around the way your body moves. Visit his private studio in Vancouver, Washington, by appointment.</p>
           <div className="actions hero-actions">
             <a className="button primary" href={studio.booking}>Start your project <span aria-hidden="true">↗</span></a>
             <a className="button outline" href="#portfolio">Explore the work <span aria-hidden="true">↓</span></a>

@@ -3,12 +3,13 @@ import { SiteHeader, SiteFooter } from '../SiteChrome'
 import { PriceGrid, FAQList } from '../StudioInfo'
 import { consultationPolicy, eligibilityPolicy, processSteps } from '../../lib/studioPolicies'
 
-export const metadata = {
-  title:'Request a Free Tattoo Consultation | LBRL Tattoo Studio',
-  description:'Start a custom tattoo project in Vancouver, WA. Learn about consultations, pricing and booking at LBRL Tattoo Studio.',
-  alternates:{canonical:'https://www.lbrltattoos.com/booking'},
-  openGraph:{title:'Request a Free Tattoo Consultation | LBRL',url:'https://www.lbrltattoos.com/booking'},
-}
+import { pageMetadata } from '../../lib/pageMetadata'
+
+export const metadata = pageMetadata({
+  title: 'Free Tattoo Consultation in Vancouver, WA | LBRL Tattoo Studio',
+  description: 'Bring your idea to Daniel Liberal for a private tattoo consultation in Vancouver, WA. See the studio’s booking process, project rates and deposit information.',
+  path: '/booking', image: '/Dany 3.PNG', alt: 'Daniel Liberal at work in his private tattoo studio',
+})
 
 export default function BookingPage() {
   return (
@@ -18,7 +19,7 @@ export default function BookingPage() {
         <div className="page-heading booking-heading">
           <p className="eyebrow">LBRL / Start a project</p>
           <h1>Something <em>yours.</em></h1>
-          <p className="body-copy">{consultationPolicy} Share your idea, placement, approximate size and the feeling you want your tattoo to have.</p>
+          <p className="body-copy">{consultationPolicy} Tell Daniel about your idea, placement and approximate size to plan your tattoo consultation in Vancouver, WA.</p>
           <div className="actions">
             <a className="button primary" href="#request">Request a consultation ↓</a>
             <a className="button outline" href="/#portfolio">Explore the work ↗</a>

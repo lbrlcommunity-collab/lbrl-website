@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { tattooServices, getTattooService } from '../../../lib/tattooServices'
+import { pageMetadata } from '../../../lib/pageMetadata'
 import { studio } from '../../../lib/studioPolicies'
 import { SiteHeader, SiteFooter } from '../../SiteChrome'
 
@@ -8,16 +9,30 @@ export function generateStaticParams() { return tattooServices.map(({slug}) => (
 export function generateMetadata({params}) {
   const s = getTattooService(params.slug)
   if (!s) return {title:'Tattoo Styles | LBRL',robots:{index:false}}
-  const url = studio.url+'/tattoos/'+s.slug
-  return {title:s.title,description:s.description,alternates:{canonical:url},openGraph:{title:s.title,description:s.description,url,siteName:studio.name,type:'website'}}
+  const [image, alt] = s.images[0]
+  return pageMetadata({title: s.title, description: s.description, path: '/tattoos/'+s.slug, image: '/portfolio/'+image, alt})
 }
 
 export default function TattooServicePage({params}) {
   const s = getTattooService(params.slug)
   if (!s) notFound()
   const [path,alt] = s.images[0]
+  const url = studio.url + '/tattoos/' + s.slug
+  const structured = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'Service', '@id': url + '#service', url, name: s.short, description: s.description,
+        provider: { '@id': studio.url + '/#business' }, areaServed: 'Vancouver, WA',
+        image: s.images.map(([file]) => studio.url + '/portfolio/' + file) },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: studio.url + '/' },
+        { '@type': 'ListItem', position: 2, name: s.short, item: url },
+      ] },
+    ],
+  }
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(structured).replace(/</g, "\\u003c")}} />
       <SiteHeader />
       <main id="main-content" className="shell subpage">
         <nav className="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>{s.short}</span></nav>
