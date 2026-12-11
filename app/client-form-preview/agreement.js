@@ -1,16 +1,16 @@
-// Draft for the studio to compare with the Wix release before enabling signing.
+// Original studio agreement, except the minimum-age and deposit clauses.
 export const agreement = [
-  ['Age and identification', 'I confirm that I am 18 or older and will present valid photo identification so the studio can verify my age.'],
-  ['Tattoo risks', 'I understand that tattooing can cause mild discomfort or redness at the tattoo site. Allergic reactions and infection are also possible, although uncommon. The studio takes precautions to reduce these risks.'],
-  ['My questions', 'My artist has explained what the tattoo procedure involves and its risks. I have had the chance to ask questions and received answers that satisfy me.'],
-  ['Design and placement', 'My artist and I have agreed on the final design and its position on my body. I am satisfied with both.'],
-  ['Condition on the day', 'I confirm that I am free from the influence of drugs and alcohol and am neither pregnant nor nursing.'],
-  ['Aftercare', 'I will follow the studio’s aftercare instructions to support healing and reduce the chance of infection and other complications.'],
-  ['Accuracy of my information', 'I confirm that the information I have given the studio is complete and accurate.'],
-  ['Release of liability', 'I release the studio and its owners, employees, agents and affiliates from all claims, damages and liability arising from or relating to the tattoo services the studio provides.'],
-  ['Photography and video', 'I give the studio permission to take and use photographs or video of my tattoo before, during and after the procedure for reference and promotional use.'],
-  ['Licensing and compliance', 'I understand that the studio holds the licenses and permits required to operate and complies with the laws and regulations that apply to customer service, health and safety.'],
-  ['Price and deposit', 'I have read and understand the studio’s pricing and deposit policy. The hourly rate is $260. I agree to pay the $250 deposit required to book and any additional fees for my tattoo services. The full $250 deposit will be credited toward the price of my last session.'],
+  ['Age and identification', 'I certify that I am at least 18 years of age. I will present valid photo identification so the Studio can verify my age.'],
+  ['Tattoo risks', 'Prior to receiving tattooing services, it is important to understand that some individuals may experience mild discomfort or redness at the site of the tattoo. Although rare, there is a possibility of allergic reaction or infection. However, our Studio takes every precaution to minimize these risks and ensure your safety throughout the tattooing process.'],
+  ['My questions', 'I acknowledge that the tattoo artist has explained to me the nature and risks of the tattooing process, and I have had an opportunity to ask questions and receive answers to my satisfaction.'],
+  ['Design and placement', 'I understand that the tattoo design and placement have been agreed upon by me and the tattoo artist, and that I am satisfied with the final design and placement.'],
+  ['Condition on the day', 'I certify that I am not under the influence of drugs or alcohol, and that I am not pregnant or nursing.'],
+  ['Aftercare', 'I agree to follow all aftercare instructions provided by the Studio to promote healing and reduce the risk of infection or other complications.'],
+  ['Accuracy of my information', 'I acknowledge that any and all information provided to the Studio is accurate and complete.'],
+  ['Release of liability', 'I release the Studio, its owners, employees, agents, and affiliates from any and all claims, damages, or liability arising from or related to the tattooing services provided by the Studio.'],
+  ['Photography and video', 'I understand that the tattoo artist may take photographs or videos of the tattoo before, during, or after the procedure for reference and promotional purposes, and I grant the Studio permission to use such images for these purposes.'],
+  ['Licensing and compliance', 'I understand that the Studio maintains appropriate licenses and permits to operate a tattooing business, and complies with all applicable laws and regulations related to customer service, health, and safety.'],
+  ['Price and deposit', 'I also certify that I have read and understand the pricing and deposit policies outlined by the Studio, including the hourly rate of $260 per hour and the required $250 deposit to make an appointment. I agree to pay the deposit and any additional fees associated with the tattooing services provided by the Studio. The full $250 deposit will be credited toward the price of my last session.'],
 ]
 
 export const screenings = [

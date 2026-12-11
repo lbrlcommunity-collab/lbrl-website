@@ -85,11 +85,11 @@ export default function ReleasePreview() {
         <div hidden={step !== 2}>
           <p className="section-hint">Please read each item before signing. Ask Daniel about anything you would like clarified.</p>
           <Field label="Name on the agreement" />
-          <p>By entering my name, I acknowledge and agree to these terms for the tattoo services provided by Daniel G. Liberal.</p>
+          <p>I hereby acknowledge and agree to the following terms and conditions related to the tattooing services provided by Daniel G. Liberal.</p>
           <ol className="agreement-list">{agreement.map(([title,body]) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}</ol>
         </div>
         <div hidden={step !== 3}>
-          <p className="section-hint">By signing, I confirm that I have read and understood the release and agree to its terms.</p>
+          <p className="section-hint">By signing below, I acknowledge that I have read, understand, and agree to the terms and conditions of this release form.</p>
           <button className="text-btn" onClick={() => go(2)}>Read all 11 terms</button>
           <div className="signature-frame"><div className="signature-mode" role="group" aria-label="Signature method">
             {[['draw','Draw'],['type','Type']].map(([value,label]) => <button key={value} aria-pressed={mode === value} onClick={() => {if(mode !== value) {setMode(value);revise()}}}>{label}</button>)}
