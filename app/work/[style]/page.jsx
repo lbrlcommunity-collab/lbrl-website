@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { SiteHeader, SiteFooter } from '../../SiteChrome'
-import { workGalleries } from '../../../lib/workGalleries'
+import { blackworkSleevePath, workGalleries } from '../../../lib/workGalleries'
 import { portfolioItems } from '../../../lib/studioContent'
 import { studio } from '../../../lib/studioPolicies'
 import { pageMetadata } from '../../../lib/pageMetadata'
@@ -48,6 +48,7 @@ export default function StyleGallery({params}) {
         <h1>{gallery.name} tattoo portfolio.</h1><p className="body-copy">{gallery.description}</p>
         <div className="actions"><a className="text-link" href={'/tattoos/'+gallery.service}>Planning a {gallery.name.toLowerCase()} tattoo ↗</a><a className="text-link" href="/booking">Request a consultation ↗</a></div>
       </div>
+      {gallery.slug==='blackwork' && <p className="body-copy"><a className="text-link" href={blackworkSleevePath}>Featured project · A negative space sleeve in three views ↗</a></p>}
       <div className="work-photos">{photos.map(({id,image,alt}, index) =>
         <figure key={id}><a href={image} aria-label={'Open full photograph: '+alt}>
           <Image src={image} alt={alt} width={640} height={800} sizes="(max-width: 650px) 90vw, (max-width: 900px) 43vw, (max-width: 1250px) 29vw, 360px" priority={index===0} />

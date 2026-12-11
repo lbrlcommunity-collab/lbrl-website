@@ -19,8 +19,9 @@ const localBusinessSchema = {
   description:
     'Multi-award winning custom tattoo studio specializing in Japanese, blackwork, ornamental, and botanical fine line tattoos. Body Harmony approach designs each piece to flow with your natural anatomy.',
   url: studio.url + '/',
-  telephone: '+1-360-901-0636',
-  email: 'Liberaltattoos@gmail.com',
+  telephone: studio.phone,
+  hasMap: studio.map,
+  email: studio.email,
   address: {
     '@type': 'PostalAddress',
     streetAddress: '9013 NE Hwy 99',
@@ -75,7 +76,7 @@ const localBusinessSchema = {
     'https://www.instagram.com/danilbrl_tattoo/',
     'https://www.instagram.com/lbrltattoostudio/',
     'https://www.facebook.com/lbrltattoos',
-    'https://www.tattoodo.com/Dani_lbrl',
+    studio.map,
   ],
 }
 

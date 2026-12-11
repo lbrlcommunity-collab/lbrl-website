@@ -16,7 +16,7 @@ export default function ArtistPage() {
     '@context':'https://schema.org', '@type':'ProfilePage', '@id':url, url,
     mainEntity:{'@type':'Person', '@id':studio.url+'/#daniel-liberal', name:'Daniel Liberal',
       alternateName:'Daniel González Liberal', url, jobTitle:'Tattoo artist', image:new URL('/Dany 3.PNG',studio.url).href,
-      worksFor:{'@id':studio.url+'/#business'}, sameAs:[studio.instagram]},
+      worksFor:{'@id':studio.url+'/#business'}, sameAs:[studio.instagram,'https://www.tattoodo.com/artists/Dani_lbrl']},
   }
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(profile).replace(/</g,'\\u003c')}} />
