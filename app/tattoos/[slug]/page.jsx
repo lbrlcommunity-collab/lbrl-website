@@ -1,3 +1,5 @@
+import Image from 'next/image'
+import { workGalleries } from '../../../lib/workGalleries'
 import { notFound } from 'next/navigation'
 import { tattooServices, getTattooService } from '../../../lib/tattooServices'
 import { pageMetadata } from '../../../lib/pageMetadata'
@@ -17,6 +19,7 @@ export default function TattooServicePage({params}) {
   const s = getTattooService(params.slug)
   if (!s) notFound()
   const [path,alt] = s.images[0]
+  const gallery = workGalleries.find(item => item.service === s.slug)
   const url = studio.url + '/tattoos/' + s.slug
   const structured = {
     '@context': 'https://schema.org',
@@ -42,7 +45,7 @@ export default function TattooServicePage({params}) {
             <h1>{s.short} in Vancouver, WA</h1><p className="body-copy">{s.lead}</p>
             <div className="actions"><a className="button primary" href={studio.booking}>Request a free consultation ↗</a></div>
           </div>
-          <img src={'/portfolio/'+path} alt={alt+' by Daniel Liberal'} width="620" height="496" fetchPriority="high"/>
+          <Image src={'/portfolio/'+path} alt={alt+' by Daniel Liberal'} width="620" height="496" sizes="(max-width: 850px) 90vw, 480px" priority/>
         </div>
         <section className="subsection">
           <p className="eyebrow">01 / Approach</p><h2>How I approach this work.</h2><p className="body-copy">{s.approach}</p>
@@ -50,7 +53,8 @@ export default function TattooServicePage({params}) {
         </section>
         <section className="subsection">
           <p className="eyebrow">02 / Selected work</p><h2>Tattoo portfolio.</h2>
-          <div className="service-gallery">{s.images.map(([p,a])=><figure key={p}><img src={'/portfolio/'+p} alt={a+' by Daniel Liberal in Vancouver, WA'} width="480" height="600" loading="lazy" decoding="async"/><figcaption>{a}</figcaption></figure>)}</div>
+          <div className="service-gallery">{s.images.map(([p,a])=><figure key={p}><Image src={'/portfolio/'+p} alt={a} sizes="(max-width: 650px) 90vw, (max-width: 1200px) 44vw, 540px" width="480" height="600" loading="lazy" decoding="async"/><figcaption>{a}</figcaption></figure>)}</div>
+          <div className="actions after-grid"><a className="button outline" href={gallery ? '/work/'+gallery.slug : '/work'}>{gallery ? 'Full '+gallery.name.toLowerCase()+' portfolio' : 'Explore all tattoo portfolios'} ↗</a></div>
         </section>
         <section className="subsection">
           <p className="eyebrow">03 / Your project</p><h2>{s.faq[0]}</h2><p className="body-copy">{s.faq[1]}</p>

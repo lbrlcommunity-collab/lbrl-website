@@ -1,10 +1,11 @@
 'use client'
+import Image from 'next/image'
 
 import { useState } from 'react'
 import { studio } from '../lib/studioPolicies'
 
 const links = [
-  ['Work', '/#portfolio'],
+  ['Work', '/work'],
   ['Philosophy', '/#about'],
   ['Process', '/#process'],
   ['Pricing', '/#pricing'],
@@ -18,7 +19,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="shell header-inner">
         <a className="brand" href="/" aria-label="LBRL home">
-          <img src="/Tribal Logo.jpg" alt="" width="40" height="40" />
+          <Image src="/Tribal Logo.jpg" alt="" width="40" height="40" />
           <span>LBRL<small>TATTOO STUDIO</small></span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -44,13 +45,14 @@ export function SiteFooter() {
     <footer className="footer">
       <div className="shell footer-grid">
         <div>
-          <a className="brand" href="/"><img src="/Tribal Logo.jpg" alt="" width="40" height="40" /><span>LBRL<small>TATTOO STUDIO</small></span></a>
+          <a className="brand" href="/"><Image src="/Tribal Logo.jpg" alt="" width="40" height="40" /><span>LBRL<small>TATTOO STUDIO</small></span></a>
           <p className="body-copy">Original art. Designed for the body.<br />Vancouver, WA · By appointment only</p>
         </div>
         <div className="footer-links">
           <p className="eyebrow">Studio</p>
           <a href={studio.booking}>Free consultation</a>
-          <a href="/#portfolio">Portfolio</a>
+          <a href="/work">Tattoo portfolio</a>
+          <a href="/artist/daniel-liberal">Meet Daniel Liberal</a>
           <a href={studio.shop}>Procreate brushes ↗</a>
           <a href="/#pricing">Pricing &amp; policies</a>
           <a href={studio.release} target="_blank" rel="noopener noreferrer">Existing clients · Release form ↗</a>
@@ -60,6 +62,7 @@ export function SiteFooter() {
           <a href={'mailto:' + studio.email}>{studio.email}</a>
           <a href={studio.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
           <a href={studio.facebook} target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          <a href={studio.directions}>Directions to {studio.address} ↗</a>
           <a href={studio.google} target="_blank" rel="noopener noreferrer">Google reviews ↗</a>
         </div>
       </div>

@@ -1,4 +1,5 @@
 'use client'
+import Image from 'next/image'
 
 import { useState } from 'react'
 import { portfolioItems } from '../lib/studioContent'
@@ -26,8 +27,7 @@ export default function StudioHero({ onGuide }) {
             <span className="eyebrow"><span className="dot" />PRIVATE TATTOO STUDIO</span>
             <span className="micro hero-place">VANCOUVER, WA</span>
           </div>
-          <p className="hero-index">THE ART OF BODY HARMONY</p>
-          <h1 id="hero-title">Art that<br />becomes <em>you.</em></h1>
+          <h1 id="hero-title"><span className="hero-index">CUSTOM TATTOOS BY DANIEL LIBERAL</span>Art that<br />becomes <em>you.</em></h1>
           <span className="hero-rule" aria-hidden="true" />
           <p className="hero-description">Daniel Liberal designs custom sleeves, back pieces and large-scale tattoos around the way your body moves. Visit his private studio in Vancouver, Washington, by appointment.</p>
           <div className="actions hero-actions">
@@ -43,7 +43,7 @@ export default function StudioHero({ onGuide }) {
           <div className="exhibit-top"><span>SELECTED WORK / LBRL</span><span>{String(active + 1).padStart(2,'0')} — {String(selectedWork.length).padStart(2,'0')}</span></div>
           <figure className="exhibit-figure">
             <div className="exhibit-image">
-              <img key={art.image} src={art.image} alt={art.alt} width="900" height="1080" fetchPriority={active === 0 ? 'high' : 'auto'} decoding="async" />
+              <Image key={art.image} sizes="(max-width: 850px) 90vw, (max-width: 1300px) 42vw, 520px" src={art.image} alt={art.alt} width="900" height="1080" priority={active === 0} decoding="async" />
             </div>
             <figcaption className="exhibit-caption" aria-live="polite">
               <div><span className="eyebrow">{work?.label || 'Original work'}</span><strong>{work?.detail || 'Custom tattoo'}</strong></div>

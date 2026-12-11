@@ -66,6 +66,7 @@ const localBusinessSchema = {
     '@type': 'Person',
     '@id': studio.url + '/#daniel-liberal',
     name: 'Daniel Liberal',
+    url: studio.url + '/artist/daniel-liberal',
     jobTitle: 'Lead Artist & Owner',
     knowsAbout: ['Japanese Tattoo', 'Blackwork', 'Ornamental Tattoo', 'Botanical Fine Line', 'Body Harmony Tattoo Design'],
     award: ['3rd Place Asian Category - Portland Tattoo Expo 2024', 'Award Winner - New York Tattoo Convention 2016'],

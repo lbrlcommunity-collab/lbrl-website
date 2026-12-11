@@ -1,4 +1,5 @@
 'use client'
+import Image from 'next/image'
 
 import { useEffect, useState } from 'react'
 
@@ -33,7 +34,7 @@ export default function StudioIntro() {
             <path className="intro-shape" d="M120 18 208 69 208 171 120 222 32 171 32 69Z M120 18 208 171 32 171Z M32 69 208 69 120 222Z" />
             <path className="intro-cross" d="M120 0V22M120 218V240M0 120H22M218 120H240" />
           </svg>
-          <img src="/Tribal Logo.jpg" alt="" width="88" height="88" />
+          <Image src="/Tribal Logo.jpg" alt="" width="88" height="88" />
         </div>
         <p className="intro-wordmark">LBRL</p>
         <p className="intro-subtitle">TATTOO STUDIO</p>
