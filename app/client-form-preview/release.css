@@ -79,3 +79,23 @@
   .ink-tools{gap:6px}
   .ink-tools button{padding-inline:10px}
 }
+.sample-record {display:none}
+.review-card .neutral-btn {margin-right:14px}
+@media print {
+  body:has(.sample-record),.release-page:has(.sample-record){background:white;color:#151515}
+  .release-page:has(.sample-record)>:not(.sample-record),body:has(.sample-record) .skip-link{display:none}
+  .release-page .sample-record{display:block;font:11pt/1.45 Georgia,serif;color:#151515;margin:.4in;overflow-wrap:anywhere}
+  .sample-record :is(h1,h2,h3,p){color:#151515;letter-spacing:normal;margin:0 0 6pt}
+  .sample-record h1{font:600 21pt/1.2 Georgia,serif}
+  .sample-record h2{font:normal 16pt/1.3 Georgia,serif}
+  .sample-record h3{font:600 13pt/1.2 Georgia,serif;margin-top:15pt;break-after:avoid}
+  .sample-record dl{margin:0}
+  .sample-record dl div{display:flex;gap:8pt;break-inside:avoid;margin:3pt 0}
+  .sample-record dt{min-width:140pt;font-weight:bold}
+  .sample-record dd{margin:0;white-space:pre-wrap}
+  .sample-record ol{list-style:decimal;padding-left:18pt}
+  .sample-record li{margin-bottom:7pt;break-inside:avoid}
+  .sample-record .record-signature{break-inside:avoid}
+  .sample-record .final-ink{max-width:175pt}
+  .sample-record .typed-paper{font:italic 20pt Georgia,serif;text-align:left;padding:4pt}
+}

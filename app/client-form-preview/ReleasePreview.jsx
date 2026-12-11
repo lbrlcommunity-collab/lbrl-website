@@ -4,11 +4,14 @@ import { useRef, useState } from 'react'
 import Image from 'next/image'
 import { agreement, screenings } from './agreement'
 import Signature from './Signature'
+import SampleRecord, { ageOnDate, SignatureMark } from './SampleRecord'
+import { studio } from '../../lib/studioPolicies'
 
 const steps = ['Client details', 'Tattoo & health', 'Read the agreement', 'Sign & review']
 const contactFields = [
   ['First name', 'text'], ['Last name', 'text'], ['Email', 'email'], ['Date of birth', 'date'],
-  ['Phone number', 'tel'], ['Country', 'text'], ['State', 'text'], ['Zip code', 'text'],
+  ['Phone number', 'tel'], ['Street address', 'text'], ['Apartment or unit (optional)', 'text'],
+  ['City', 'text'], ['State', 'text'], ['Zip code', 'text'], ['Country', 'text'],
   ['Emergency contact name', 'text'], ['Emergency contact phone number', 'tel'],
 ]
 
@@ -16,9 +19,9 @@ function Field({ label, type = 'text', ...props }) {
   return <label className="release-field"><span>{label}</span><input type={type} autoComplete="off" {...props} /></label>
 }
 
-function Choices({ label, options, multiple = false }) {
+function Choices({ label, options, multiple = false, onSelect }) {
   return <fieldset className="choices"><legend>{label}</legend><div className="choice-grid">
-    {options.map(option => <label key={option}><input type={multiple ? 'checkbox' : 'radio'} name={multiple ? undefined : label} />{option}</label>)}
+    {options.map(option => <label key={option}><input type={multiple ? 'checkbox' : 'radio'} name={multiple ? undefined : label} onChange={e => onSelect(option, e.target.checked)} />{option}</label>)}
   </div></fieldset>
 }
 
@@ -34,6 +37,22 @@ export default function ReleasePreview() {
   const [review, setReview] = useState(false)
   const [message, setMessage] = useState('')
   const heading = useRef(null)
+  const [fields, setFields] = useState({})
+  const age = ageOnDate(fields['Date of birth'], fields['Procedure date'])
+  function editField(label, value) {
+    setFields(previous => ({ ...previous, [label]: value }))
+    revise()
+  }
+  function selectMultiple(label, option, checked) {
+    setFields(previous => {
+      const options = previous[label] || []
+      return { ...previous, [label]: checked ? [...options, option] : options.filter(value => value !== option) }
+    })
+    revise()
+  }
+  function fieldProps(label) {
+    return { value: fields[label] || '', onChange: event => editField(label, event.target.value) }
+  }
 
   function go(next) {
     setStep(next)
@@ -52,6 +71,7 @@ export default function ReleasePreview() {
   }
 
   function checkSignature() {
+    if (age !== null && age < studio.minimumAge) return setMessage('Check the date of birth and procedure date. Clients must be 18 or older on the procedure date.')
     if (!(mode === 'draw' ? strokes.length : typed.trim())) return setMessage('Add a sample signature above first.')
     if (!printed.trim()) return setMessage('Add a sample printed name before reviewing.')
     if (!date) return setMessage('Choose the date you want to preview.')
@@ -69,22 +89,25 @@ export default function ReleasePreview() {
       <div className="release-content">
         <div className="step-title"><p className="section-index">Step {step + 1} of 4</p><h2 ref={heading} tabIndex={-1}>{steps[step]}</h2></div>
         <div hidden={step !== 0}>
-          <div className="field-grid">{contactFields.map(([label,type]) => <Field key={label} label={label} type={type} />)}</div>
-          <Choices label="Gender" options={['Male','Female']} /><Choices label="International" options={['Yes','No']} />
-          <Choices label="ID type" options={['Driver’s license','Passport','State ID','Government ID']} />
+          <div className="field-grid">{contactFields.map(([label,type]) => <Field key={label} label={label} type={type} {...fieldProps(label)} />)}</div>
+          <Choices onSelect={value => editField('Gender', value)} label="Gender" options={['Male','Female']} /><Choices onSelect={value => editField('International', value)} label="International" options={['Yes','No']} />
+          <Choices onSelect={value => editField('ID type', value)} label="ID type" options={['Driver’s license','Passport','State ID','Government ID']} />
           <div className="id-sample"><h3>Photo identification</h3><p>The original form accepts an ID file up to 15 MB. This preview uses an example file.</p>
-            <button className="neutral-btn" onClick={() => setHasSample(!hasSample)}>{hasSample ? 'Remove example ID' : 'Use example ID'}</button>
+            <button className="neutral-btn" onClick={() => {setHasSample(!hasSample);revise()}}>{hasSample ? 'Remove example ID' : 'Use example ID'}</button>
             <span role="status">{hasSample ? ' Example ID attached for preview.' : ''}</span></div>
         </div>
         <div hidden={step !== 1}>
-          <label className="release-field">Description of tattoo<textarea autoComplete="off" rows={3} /></label>
-          <Field label="Body location" /><label className="release-field">Any important notes?<textarea autoComplete="off" rows={3} /></label>
+          <p className="section-hint">{studio.artist} · {studio.address}</p>
+          <Field label="Procedure date" type="date" {...fieldProps('Procedure date')} />
+          {age !== null && <p className="section-hint" role="status">{age < 0 ? 'Check the date of birth and procedure date.' : 'Age on procedure date: ' + age}</p>}
+          <label className="release-field">Description of tattoo<textarea {...fieldProps('Description of tattoo')} autoComplete="off" rows={3} /></label>
+          <Field label="Body location" {...fieldProps('Body location')} /><label className="release-field">Any important notes?<textarea {...fieldProps('Any important notes?')} autoComplete="off" rows={3} /></label>
           <p className="section-hint">Select any that apply.</p>
-          {screenings.map(([label,options]) => <Choices key={label} label={label} options={options} multiple />)}
+          {screenings.map(([label,options]) => <Choices key={label} label={label} options={options} multiple onSelect={(option, checked) => selectMultiple(label, option, checked)} />)}
         </div>
         <div hidden={step !== 2}>
           <p className="section-hint">Please read each item before signing. Ask Daniel about anything you would like clarified.</p>
-          <Field label="Name on the agreement" />
+          <Field label="Name on the agreement" {...fieldProps('Name on the agreement')} />
           <p>I hereby acknowledge and agree to the following terms and conditions related to the tattooing services provided by Daniel G. Liberal.</p>
           <ol className="agreement-list">{agreement.map(([title,body]) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}</ol>
         </div>
@@ -102,13 +125,15 @@ export default function ReleasePreview() {
           {message && <p className="release-error" role="alert">{message}</p>}
           <button type="button" className="release-primary" onClick={checkSignature}>Review sample signature →</button>
           {review && <section id="signature-review" className="review-card" tabIndex={-1}><h3>Your signature preview</h3>
-            {mode === 'draw' ? <svg className="final-ink" viewBox={`0 0 ${Math.max(600,...strokes.map(stroke=>stroke.right))+4} ${Math.max(390,...strokes.map(stroke=>stroke.bottom))+4}`} role="img" aria-label="Preview of your handwritten mark"><g fill="none" stroke="#17201b" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">{strokes.map((stroke,i) => <path key={i} d={stroke.path} />)}</g></svg> : <p className="typed-paper">{typed}</p>}
+            <SignatureMark mode={mode} strokes={strokes} typed={typed} />
             <p>{printed} · <time dateTime={date}>{date}</time></p><p>Preview only. Nothing has been submitted.</p>
+            <button className="neutral-btn" type="button" onClick={() => window.print()}>Print sample record / Save PDF</button>
             <button className="text-btn" onClick={() => {setReview(false); document.querySelector('.signature-mode button[aria-pressed="true"]')?.focus()}}>Edit signature</button>
           </section>}
         </div>
         <div className="release-pagination">{step > 0 && <button className="neutral-btn" onClick={() => go(step-1)}>← Back</button>}{step < 3 && <button className="release-primary" onClick={() => go(step+1)}>Continue →</button>}</div>
       </div>
     </div>
+    {review && <SampleRecord fields={fields} contactLabels={contactFields.map(([label]) => label)} hasSample={hasSample} signed={{mode, strokes, typed, printed, date}} />}
   </main>
 }
