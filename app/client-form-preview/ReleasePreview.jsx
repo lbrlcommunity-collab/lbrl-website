@@ -1,0 +1,114 @@
+'use client'
+
+import { useRef, useState } from 'react'
+import Image from 'next/image'
+import { agreement, screenings } from './agreement'
+import Signature from './Signature'
+
+const steps = ['Client details', 'Tattoo & health', 'Read the agreement', 'Sign & review']
+const contactFields = [
+  ['First name', 'text'], ['Last name', 'text'], ['Email', 'email'], ['Date of birth', 'date'],
+  ['Phone number', 'tel'], ['Country', 'text'], ['State', 'text'], ['Zip code', 'text'],
+  ['Emergency contact name', 'text'], ['Emergency contact phone number', 'tel'],
+]
+
+function Field({ label, type = 'text', ...props }) {
+  return <label className="release-field"><span>{label}</span><input type={type} autoComplete="off" {...props} /></label>
+}
+
+function Choices({ label, options, multiple = false }) {
+  return <fieldset className="choices"><legend>{label}</legend><div className="choice-grid">
+    {options.map(option => <label key={option}><input type={multiple ? 'checkbox' : 'radio'} name={multiple ? undefined : label} />{option}</label>)}
+  </div></fieldset>
+}
+
+export default function ReleasePreview() {
+  const [step, setStep] = useState(0)
+  const [hasSample, setHasSample] = useState(false)
+  const [strokes, setStrokes] = useState([])
+  const [mode, setMode] = useState('draw')
+  const [typed, setTyped] = useState('')
+  const [printed, setPrinted] = useState('')
+  const [date, setDate] = useState('')
+  const [agreed, setAgreed] = useState(false)
+  const [review, setReview] = useState(false)
+  const [message, setMessage] = useState('')
+  const heading = useRef(null)
+
+  function go(next) {
+    setStep(next)
+    setReview(false)
+    setMessage('')
+    requestAnimationFrame(() => {
+      heading.current?.focus({ preventScroll: true })
+      heading.current?.scrollIntoView({ block: 'start' })
+    })
+  }
+
+  function revise() {
+    setReview(false)
+    setAgreed(false)
+    setMessage('')
+  }
+
+  function checkSignature() {
+    if (!(mode === 'draw' ? strokes.length : typed.trim())) return setMessage('Add a sample signature above first.')
+    if (!printed.trim()) return setMessage('Add a sample printed name before reviewing.')
+    if (!date) return setMessage('Choose the date you want to preview.')
+    if (!agreed) return setMessage('Select the agreement checkbox to preview the completed signature.')
+    setMessage('')
+    setReview(true)
+    requestAnimationFrame(() => document.getElementById('signature-review')?.focus())
+  }
+
+  return <main className="release-page" id="main-content">
+    <header className="release-bar"><div className="release-brand"><Image src="/Tribal Logo.jpg" alt="" width={40} height={40} /><span>LBRL<small>TATTOO STUDIO</small></span></div><span>Vancouver, WA</span></header>
+    <div className="release-container">
+      <div className="release-top"><div><h1>Client <em>release.</em></h1><p>Daniel G. Liberal · Private tattoo studio</p></div><div className="preview-note"><strong>Studio preview</strong><p>Use sample details only. This demo does not upload ID or send a signed release.</p><button className="text-btn" onClick={() => go(3)}>Try the signature pad →</button></div></div>
+      <nav className="release-steps" aria-label="Form sections">{steps.map((label, i) => <button key={label} onClick={() => go(i)} aria-current={step === i ? 'step' : undefined}><span>0{i+1}</span>{label}</button>)}</nav>
+      <div className="release-content">
+        <div className="step-title"><p className="section-index">Step {step + 1} of 4</p><h2 ref={heading} tabIndex={-1}>{steps[step]}</h2></div>
+        <div hidden={step !== 0}>
+          <div className="field-grid">{contactFields.map(([label,type]) => <Field key={label} label={label} type={type} />)}</div>
+          <Choices label="Gender" options={['Male','Female']} /><Choices label="International" options={['Yes','No']} />
+          <Choices label="ID type" options={['Driver’s license','Passport','State ID','Government ID']} />
+          <div className="id-sample"><h3>Photo identification</h3><p>The original form accepts an ID file up to 15 MB. This preview uses an example file.</p>
+            <button className="neutral-btn" onClick={() => setHasSample(!hasSample)}>{hasSample ? 'Remove example ID' : 'Use example ID'}</button>
+            <span role="status">{hasSample ? ' Example ID attached for preview.' : ''}</span></div>
+        </div>
+        <div hidden={step !== 1}>
+          <label className="release-field">Description of tattoo<textarea autoComplete="off" rows={3} /></label>
+          <Field label="Body location" /><label className="release-field">Any important notes?<textarea autoComplete="off" rows={3} /></label>
+          <p className="section-hint">Select any that apply.</p>
+          {screenings.map(([label,options]) => <Choices key={label} label={label} options={options} multiple />)}
+        </div>
+        <div hidden={step !== 2}>
+          <p className="section-hint">Please read each item before signing. Ask Daniel about anything you would like clarified.</p>
+          <Field label="Name on the agreement" />
+          <p>By entering my name, I acknowledge and agree to these terms for the tattoo services provided by Daniel G. Liberal.</p>
+          <ol className="agreement-list">{agreement.map(([title,body]) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}</ol>
+        </div>
+        <div hidden={step !== 3}>
+          <p className="section-hint">By signing, I confirm that I have read and understood the release and agree to its terms.</p>
+          <button className="text-btn" onClick={() => go(2)}>Read all 11 terms</button>
+          <div className="signature-frame"><div className="signature-mode" role="group" aria-label="Signature method">
+            {[['draw','Draw'],['type','Type']].map(([value,label]) => <button key={value} aria-pressed={mode === value} onClick={() => {if(mode !== value) {setMode(value);revise()}}}>{label}</button>)}
+          </div>
+          {mode === 'draw' ? <Signature strokes={strokes} setStrokes={setStrokes} onChange={revise} /> :
+            <div className="typed-pad"><Field label="Type your signature" placeholder="Sample name" value={typed} onChange={e => {setTyped(e.target.value);revise()}} /><div className="typed-paper" aria-hidden="true">{typed || 'Your signature'}</div></div>}
+          </div>
+          <div className="field-grid"><Field label="Printed name" value={printed} onChange={e => {setPrinted(e.target.value);revise()}} /><Field type="date" label="Signature date" value={date} onChange={e => {setDate(e.target.value);revise()}} /></div>
+          <label className="accept-box"><input type="checkbox" checked={agreed} onChange={e => {setAgreed(e.target.checked);setReview(false);setMessage('')}} /> I agree to the terms and conditions.</label>
+          {message && <p className="release-error" role="alert">{message}</p>}
+          <button type="button" className="release-primary" onClick={checkSignature}>Review sample signature →</button>
+          {review && <section id="signature-review" className="review-card" tabIndex={-1}><h3>Your signature preview</h3>
+            {mode === 'draw' ? <svg className="final-ink" viewBox={`0 0 ${Math.max(600,...strokes.map(stroke=>stroke.right))+4} ${Math.max(390,...strokes.map(stroke=>stroke.bottom))+4}`} role="img" aria-label="Preview of your handwritten mark"><g fill="none" stroke="#17201b" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">{strokes.map((stroke,i) => <path key={i} d={stroke.path} />)}</g></svg> : <p className="typed-paper">{typed}</p>}
+            <p>{printed} · <time dateTime={date}>{date}</time></p><p>Preview only. Nothing has been submitted.</p>
+            <button className="text-btn" onClick={() => {setReview(false); document.querySelector('.signature-mode button[aria-pressed="true"]')?.focus()}}>Edit signature</button>
+          </section>}
+        </div>
+        <div className="release-pagination">{step > 0 && <button className="neutral-btn" onClick={() => go(step-1)}>← Back</button>}{step < 3 && <button className="release-primary" onClick={() => go(step+1)}>Continue →</button>}</div>
+      </div>
+    </div>
+  </main>
+}
