@@ -8,7 +8,7 @@ function WixLink({ url, children }) {
   return <a className="desk-action" href={url} target="_blank" rel="noopener noreferrer">{children} <span aria-hidden="true">↗</span><span className="desk-sr"> (abre Wix en otra pestaña)</span></a>
 }
 
-export default function Desk({ links, directoryConfigured, initialAccess }) {
+export default function Desk({ links, directoryConfigured, testConfigured, initialAccess }) {
   const [practice, setPractice] = useState(false)
   return <main lang="es" id="main-content" className="desk">
     <header className="desk-head"><div className="desk-brand"><Image alt="" src="/Tribal Logo.jpg" width="42" height="42"/><span>LBRL<small>TATTOO STUDIO</small></span></div><span>Vista privada de pruebas</span></header>
@@ -21,7 +21,7 @@ export default function Desk({ links, directoryConfigured, initialAccess }) {
         <article><h3>Mensajes</h3><p>Lee la conversación completa y responde desde el mismo hilo.</p><WixLink url={links.inbox}>Abrir bandeja de Wix</WixLink></article>
         <article><h3>Formularios firmados</h3><p>Revisa los envíos y la firma de cada cliente en <strong>Health Declaration 2</strong>, el archivo de Dani.</p><WixLink url={links.records}>Abrir archivo de Dani</WixLink></article>
       </div>
-      {directoryConfigured && <Contacts initialAccess={initialAccess} />}
+      {(directoryConfigured || testConfigured) && <Contacts initialAccess={initialAccess} directoryConfigured={directoryConfigured} testConfigured={testConfigured} />}
     </section>}
     <footer>LBRL Tattoo Studio · Daniel Liberal</footer>
   </main>

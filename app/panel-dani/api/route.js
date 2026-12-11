@@ -3,6 +3,8 @@ import { isDeskPreview } from '../../../lib/studioDesk/settings'
 import { cookieName, issueSession, sessionSeconds, validPassword, validSession } from '../../../lib/studioDesk/session'
 import { canReadContacts, listContacts, readThread } from '../../../lib/studioDesk/wix'
 
+import { hasTestInbox, testHistory, sendTestReply } from '../../../lib/studioDesk/testInbox'
+
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
@@ -48,7 +50,7 @@ export async function POST(request) {
     response.cookies.set(cookieName, '', { ...cookie, maxAge: 0 })
     return response
   }
-  if (!canReadContacts()) return result({ error: 'Directory connection not configured. Open Wix to view the original.' }, 503)
+  if (!canReadContacts() && !hasTestInbox()) return result({ error: 'Directory connection not configured. Open Wix to view the original.' }, 503)
   if (input.action === 'unlock') {
     if (!validPassword(input.password)) return result({ error: 'Access denied' }, 401)
     const response = result({ unlocked: true })
@@ -56,6 +58,17 @@ export async function POST(request) {
     return response
   }
   if (!validSession(request.cookies.get(cookieName)?.value)) return result({ error: 'Unlock the directory to continue.' }, 401)
+  if (input.action === 'test-history' || input.action === 'test-reply') {
+    if (!hasTestInbox()) return result({ error: 'La bandeja de pruebas no está conectada.' }, 503)
+    try {
+      if (input.action === 'test-history') return result({messages: await testHistory()})
+      if (typeof input.operationId !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(input.operationId) ||
+          typeof input.text !== 'string' || !input.text.trim() || input.text.length > 2000) return result({error:'Revisa el mensaje.'}, 400)
+      const {status, ...reply} = await sendTestReply(input.operationId, input.text.trim())
+      return result(reply, status)
+    } catch { return result({ error: 'Wix no confirmó la operación. Consulta el hilo antes de otro envío.' }, 502) }
+  }
+  if (!canReadContacts()) return result({ error: 'Lectura del estudio no configurada.' }, 503)
   if (input.action === 'thread') {
     const { conversationId, cursor = '' } = input
     if (typeof conversationId !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(conversationId) ||

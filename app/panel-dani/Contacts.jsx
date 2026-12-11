@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import Thread from './Thread'
+import TestInbox from './TestInbox'
 
 async function requestDesk(input) {
   const res = await fetch('/panel-dani/api', {
@@ -12,7 +13,7 @@ async function requestDesk(input) {
   return body
 }
 
-export default function Contacts({ initialAccess }) {
+export default function Contacts({ initialAccess, directoryConfigured, testConfigured }) {
   const [open, setOpen] = useState(initialAccess)
   const [search, setSearch] = useState('')
   const [query, setQuery] = useState('')
@@ -56,17 +57,19 @@ export default function Contacts({ initialAccess }) {
     finally { setBusy(false) }
   }
   return <section className="desk-box" aria-label="Directorio privado">
-    <h3>Directorio privado</h3>
-    {!open ? <form onSubmit={unlock}><label className="desk-label">Clave privada de Dani<input ref={password} type="password" autoComplete="current-password" required /></label><button disabled={busy}>Desbloquear directorio</button></form> :
-      <><form onSubmit={event => {event.preventDefault();read(search, 0)}}>
+    <h3>Acceso privado de Dani</h3>
+    {!open ? <form onSubmit={unlock}><label className="desk-label">Clave privada de Dani<input ref={password} type="password" autoComplete="current-password" required /></label><button disabled={busy}>Desbloquear acceso</button></form> :
+      <><button type="button" disabled={busy} onClick={lock}>Bloquear</button>
+      {directoryConfigured && <><form onSubmit={event => {event.preventDefault();read(search, 0)}}>
         <label className="desk-label">Nombre o correo<input value={search} maxLength={100} autoComplete="off" onChange={e=>setSearch(e.target.value)} /></label>
-        <button disabled={busy}>Consultar Wix</button> <button type="button" disabled={busy} onClick={lock}>Bloquear</button>
+        <button disabled={busy}>Consultar Wix</button>
       </form>
       {page && <><ul className="desk-list">{page.contacts.map(c=><li key={c.id}><strong>{c.name}</strong><span>{c.email}</span></li>)}</ul>
         {!page.contacts.length && <p>Sin resultados para esta búsqueda.</p>}
         <div className="desk-buttons">{page.offset>0 && <button disabled={busy} onClick={()=>read(query,page.offset-25)}>Anterior</button>}{page.nextOffset!==null && <button disabled={busy} onClick={()=>read(query,page.nextOffset)}>Siguiente</button>}</div>
       </>}
-      <Thread load={requestDesk} onExpired={() => {setPage(null);setOpen(false)}} />
+      <Thread load={requestDesk} onExpired={() => {setPage(null);setOpen(false)}} /></>}
+      {testConfigured && <TestInbox call={requestDesk} onExpired={() => {setPage(null);setOpen(false)}} />}
     </>}
     {busy && <p role="status">Consultando…</p>}{error && <p role="alert">{error}</p>}
   </section>
