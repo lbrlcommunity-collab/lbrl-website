@@ -10,4 +10,4 @@ export const metadata={
  twitter:{card:'summary_large_image',title:'LBRL Tattoo Studio | Custom Tattoos Vancouver WA',description:'Original tattoo art designed in harmony with your body.',images:['/Tribal Logo.jpg']},
  verification:{google:['ArYpD1e2h-wSSrfa7MVjVn13znFx-hoVl_DOl0pgQrc','sPkWJasPQpZeqpNkBpstRvwe5hel_uzv7cam_ZVlsxQ']},
 }
-export default function RootLayout({children}){return <html lang="en"><body><a href="#main-content" className="skip-link">Skip to content</a>{children}</body></html>}
+export default function RootLayout({children}){return <html lang="en"><head><link rel="preload" href="/fonts/cormorant-garamond.woff" as="font" type="font/woff" crossOrigin="anonymous" /></head><body><a href="#main-content" className="skip-link">Skip to content</a>{children}</body></html>}

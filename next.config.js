@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Include the two-column mobile and three-column desktop portfolio widths.
+  images: { imageSizes: [16, 32, 48, 64, 96, 128, 192, 256, 384, 432] },
 
   async redirects() {
     return [

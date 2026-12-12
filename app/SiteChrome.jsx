@@ -40,7 +40,9 @@ export function SiteHeader() {
     }
   }, [open])
   return (
-    <header className="site-header" ref={header}>
+    <header className="site-header" ref={header} onBlur={event => {
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+    }}>
       <div className="shell header-inner">
         <a className="brand" href="/" aria-label="LBRL home">
           <Image src="/Tribal Logo.jpg" alt="" width="40" height="40" />
