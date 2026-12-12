@@ -9,8 +9,8 @@ import { studio } from '../lib/studioPolicies'
 
 // Existing studio photographs, not stock or generated replacement art.
 const selectedWork = [
-  { path: '/portfolio/japanese/IMG_9844.jpeg', label: 'Neo-Japanese', detail: 'Neck composition' },
   { path: '/portfolio/blackwork/IMG_4430.webp', label: 'Blackwork', detail: 'Anatomical flow' },
+  { path: '/portfolio/japanese/IMG_9844.jpeg', label: 'Neo-Japanese', detail: 'Neck composition' },
   { path: '/portfolio/ornamental/IMG_0735.webp', label: 'Ornamental', detail: 'Leg composition' },
   { path: '/portfolio/floral/IMG_1222.jpeg', label: 'Botanical', detail: 'Organic form' },
 ].map(work => ({ ...work, item: portfolioItems.find(item => item.image === work.path) })).filter(work => work.item)
@@ -23,6 +23,8 @@ export default function StudioHero({ onGuide }) {
   const [underlay, setUnderlay] = useState(null)
   const [enlarged, setEnlarged] = useState(null)
   const latest = useRef(0)
+  const start = useRef(null)
+  const dragged = useRef(false)
   const work = selectedWork[active]
   const layers = [...new Set([underlay, active, requested])].filter(index => index !== null)
 
@@ -33,6 +35,21 @@ export default function StudioHero({ onGuide }) {
       setUnderlay(active)
       setActive(index)
     }
+  }
+
+  function move(step) {
+    select((latest.current + step + selectedWork.length) % selectedWork.length)
+  }
+
+  function finishGesture(event) {
+    const origin = start.current
+    start.current = null
+    if (!origin || event.changedTouches.length !== 1) return
+    const end = event.changedTouches[0]
+    const dx = end.clientX - origin.x
+    if (Math.abs(dx) < 46 || Math.abs(dx) < Math.abs(end.clientY - origin.y) * 1.5) return
+    dragged.current = true
+    move(dx < 0 ? 1 : -1)
   }
 
   function showLoaded(index) {
@@ -67,7 +84,24 @@ export default function StudioHero({ onGuide }) {
           <figure className="exhibit-figure">
             <a className="exhibit-image" href={work.item.image} aria-haspopup="dialog"
               aria-label={'Enlarge ' + work.item.alt}
+              onPointerDown={() => { dragged.current = false }}
+              onTouchStart={event => {
+                const touch = event.touches[0]
+                start.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null
+              }}
+              onTouchCancel={() => { start.current = null }}
+              onTouchEnd={finishGesture}
+              onKeyDown={event => {
+                if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+                event.preventDefault()
+                move(event.key === 'ArrowRight' ? 1 : -1)
+              }}
               onClick={event => {
+                if (dragged.current && event.detail) {
+                  event.preventDefault()
+                  dragged.current = false
+                  return
+                }
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !window.HTMLDialogElement?.prototype.showModal) return
                 event.preventDefault()
                 setEnlarged(active)
@@ -76,7 +110,7 @@ export default function StudioHero({ onGuide }) {
                 const photo = selectedWork[index].item
                 const isFront = index === active
                 return <Image key={photo.image} className={isFront ? 'exhibit-front' : index === underlay ? 'exhibit-underlay' : 'exhibit-pending'}
-                  sizes="(max-width: 760px) 100vw, (max-width: 1300px) 46vw, 640px"
+                  sizes="(max-width: 760px) 100vw, (max-width: 1520px) 57vw, 865px"
                   src={photo.image} alt={isFront ? photo.alt : ''} aria-hidden={!isFront}
                   width={900} height={1080} priority={index === 0} loading={index === 0 ? undefined : 'eager'}
                   onLoad={() => showLoaded(index)} onError={() => { if (latest.current === index) select(active) }} />
@@ -85,9 +119,12 @@ export default function StudioHero({ onGuide }) {
             </a>
             <figcaption className="exhibit-caption" aria-live="polite">
               <div><span className="eyebrow">{work?.label || 'Original work'}</span><strong>{work?.detail || 'Custom tattoo'}</strong></div>
-              <a className="exhibit-gallery-link" href={'/work/' + work.item.style} aria-label={'View ' + work.label + ' portfolio'}>
-                <span className="exhibit-mark" aria-hidden="true">L.</span><span>View portfolio ↗</span>
-              </a>
+              <div className="exhibit-links">
+                <a className="exhibit-gallery-link" href={'/work/' + work.item.style} aria-label={'View ' + work.label + ' portfolio'}>
+                  <span className="exhibit-mark" aria-hidden="true">L.</span><span>View portfolio ↗</span>
+                </a>
+                <a className="exhibit-reference" href={studio.booking + '?reference=' + work.item.id + '#request'}>Use as reference ↗</a>
+              </div>
             </figcaption>
           </figure>
           <div className="exhibit-selector" role="group" aria-label="Select featured tattoo">
