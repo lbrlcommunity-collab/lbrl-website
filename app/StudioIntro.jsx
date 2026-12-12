@@ -22,7 +22,7 @@ export default function StudioIntro({ photo, sizes, onSkip }) {
       return
     }
     const inputs = ['pointerdown', 'keydown', 'wheel', 'scroll', 'focusin', 'touchstart', 'pagehide']
-    const timer = window.setTimeout(() => setVisible(false), 2100)
+    const timer = window.setTimeout(() => setVisible(false), 2400)
     inputs.forEach(type => window.addEventListener(type, dismiss, { passive: true }))
     motion.addEventListener('change', dismiss)
     return () => {

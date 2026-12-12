@@ -1,5 +1,6 @@
 /* LBRL — premium editorial layer. All existing routes share this system. */
 :root {
+  --intro-hold: 300ms;
   --bg: #0d1210;
   --surface: #131a16;
   --panel: #19221d;
@@ -48,7 +49,7 @@ body { background: var(--bg); color: var(--ink); }
 .brand-intro {
   position:fixed; inset:0; z-index:9999; overflow:hidden; isolation:isolate;
   pointer-events:none; user-select:none; color:#f3f0e8; background:#070b09;
-  animation:lbrl-intro-exit 1.85s linear both;
+  animation:lbrl-intro-exit 1.85s var(--intro-hold) linear both;
 }
 body:focus-within .brand-intro, body:active .brand-intro, body:has(:target) .brand-intro { display:none; }
 .intro-negative { position:absolute; inset:0; background:radial-gradient(ellipse at 35% 44%,#17221d,transparent 76%); }
@@ -471,19 +472,27 @@ a.gallery-card { display: block; text-decoration: none; }
 /* The title finishes its own movement after the opening print has left. */
 @media (prefers-reduced-motion:no-preference) {
   .hero-line { clip-path:inset(-.09em -.18em -.23em -.08em); }
-  .hero-line > span { display:block; animation:cover-line 1.04s 1.50s cubic-bezier(.18,.77,.2,1) both; }
-  .hero-line + .hero-line > span { animation-delay:1.63s; }
-  .hero-line em { display:inline-block; animation:signature-word .96s 1.72s cubic-bezier(.18,.77,.2,1) both; }
+  .hero-line > span { display:block; animation:cover-line 1.34s calc(1.50s + var(--intro-hold)) cubic-bezier(.18,.77,.2,1) both; }
+  .hero-line + .hero-line > span { animation-delay:calc(1.63s + var(--intro-hold)); }
+  .hero-line em { display:inline-block; animation:signature-word 1.26s calc(1.72s + var(--intro-hold)) cubic-bezier(.18,.77,.2,1) both; }
   .exhibit-caption > div:first-child { animation:studio-open .5s cubic-bezier(.2,.76,.2,1) both; }
-  .hero-index { animation:heading-label .86s 1.38s cubic-bezier(.22,.78,.29,1) both; }
-  .hero-rule { transform-origin:left; animation:studio-rule 1.15s 1.74s cubic-bezier(.22,.8,.22,1) both; }
-  .hero-exhibit { animation:exhibit-settle 1.24s 1.39s cubic-bezier(.23,.68,.26,1) both; }
-  .page-heading h1 { animation:section-type .91s cubic-bezier(.19,.81,.21,1) both; }
+  .hero-index { animation:heading-label .86s calc(1.38s + var(--intro-hold)) cubic-bezier(.22,.78,.29,1) both; }
+  .hero-rule { transform-origin:left; animation:studio-rule 1.15s calc(1.74s + var(--intro-hold)) cubic-bezier(.22,.8,.22,1) both; }
+  .hero-exhibit { animation:exhibit-settle 1.24s calc(1.39s + var(--intro-hold)) cubic-bezier(.23,.68,.26,1) both; }
+  .page-heading h1 { animation:section-type 1.21s cubic-bezier(.19,.81,.21,1) both; }
   [data-arrived] > .eyebrow { animation:heading-label .73s cubic-bezier(.18,.75,.22,1) both; }
   [data-arrived] > :is(h2,h3), h2[data-arrived] {
-    animation:section-type .95s .048s cubic-bezier(.19,.81,.21,1) both;
+    animation:section-type 1.25s .048s cubic-bezier(.19,.81,.21,1) both;
   }
   [data-arrived] > .body-copy { animation:copy-arrive .75s .14s cubic-bezier(.19,.79,.22,1) both; }
+  .heading-word { display:inline-block; }
+  [data-arrived] .heading-word {
+    animation:word-flow .86s var(--word-delay) cubic-bezier(.2,.76,.25,1) both;
+  }
+  @keyframes word-flow {
+    from { transform:translate3d(0,.19em,0); opacity:.52; }
+    to { transform:none; opacity:1; }
+  }
   @keyframes cover-line {
     from { transform:translate3d(0,.91em,0); opacity:.28; }
     70% { opacity:1; }
