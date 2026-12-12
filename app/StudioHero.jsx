@@ -3,7 +3,6 @@ import Image from 'next/image'
 
 import { useRef, useState } from 'react'
 import { PhotoDialog } from './PhotoArchive'
-import StudioIntro from './StudioIntro'
 import { portfolioItems } from '../lib/studioContent'
 import { studio } from '../lib/studioPolicies'
 
@@ -110,7 +109,7 @@ export default function StudioHero({ onGuide }) {
                 const photo = selectedWork[index].item
                 const isFront = index === active
                 return <Image key={photo.image} className={isFront ? 'exhibit-front' : index === underlay ? 'exhibit-underlay' : 'exhibit-pending'}
-                  sizes="(max-width: 760px) 100vw, (max-width: 1520px) 57vw, 865px"
+                  sizes="(max-width: 760px) 90vw, (max-width: 1440px) 42vw, 610px"
                   src={photo.image} alt={isFront ? photo.alt : ''} aria-hidden={!isFront}
                   width={900} height={1080} priority={index === 0} loading={index === 0 ? undefined : 'eager'}
                   onLoad={() => showLoaded(index)} onError={() => { if (latest.current === index) select(active) }} />
@@ -119,9 +118,10 @@ export default function StudioHero({ onGuide }) {
             </a>
             <figcaption className="exhibit-caption" aria-live="polite">
               <div><span className="eyebrow">{work?.label || 'Original work'}</span><strong>{work?.detail || 'Custom tattoo'}</strong></div>
+              <span className="exhibit-mark" aria-hidden="true">L.</span>
               <div className="exhibit-links">
                 <a className="exhibit-gallery-link" href={'/work/' + work.item.style} aria-label={'View ' + work.label + ' portfolio'}>
-                  <span className="exhibit-mark" aria-hidden="true">L.</span><span>View portfolio ↗</span>
+                  <span>View portfolio ↗</span>
                 </a>
                 <a className="exhibit-reference" href={studio.booking + '?reference=' + work.item.id + '#request'}>Use as reference ↗</a>
               </div>
@@ -138,7 +138,7 @@ export default function StudioHero({ onGuide }) {
         </div>
       </div>
       {enlarged !== null && <PhotoDialog photos={featuredPhotos} index={enlarged} onSelect={setEnlarged} />}
-      <div className="shell hero-edition"><span>FORM. MOVEMENT. INTENTION.</span><StudioIntro /><a href="#portfolio">SCROLL TO DISCOVER ↓</a></div>
+      <div className="shell hero-edition"><span>FORM. MOVEMENT. INTENTION.</span><a href="#portfolio">SCROLL TO DISCOVER ↓</a></div>
     </section>
   )
 }
